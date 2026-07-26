@@ -36,54 +36,78 @@ const MODEL_DRAFT = "nvidia/nemotron-3-ultra-550b-a55b:free";
 // ── MARKET TIMEZONES ────────────────────────────────────────
 const MARKET_TZ = { UAE:"Asia/Dubai", UK:"Europe/London", SG:"Asia/Singapore", US:"America/New_York", EU:"Europe/Berlin" };
 
-// ── QUERY ROTATION POOLS (one per region — guarantees 1 UAE + 1 UK + 1 SG per run) ──
-const QUERY_POOL_UAE = [
-  "real estate Managing Director Dubai site:linkedin.com/in",
-  "property portfolio CEO Dubai site:linkedin.com/in",
-  "real estate principal Abu Dhabi site:linkedin.com/in",
-  "UAE property fund director site:linkedin.com/in",
-  "property group principal Sharjah site:linkedin.com/in",
-  "real estate CEO Qatar site:linkedin.com/in",
-  "property investment director Riyadh site:linkedin.com/in",
-  "real estate principal DIFC Dubai site:linkedin.com/in",
-  "property developer CEO Emaar Dubai site:linkedin.com/in",
-];
-
-const QUERY_POOL_UK = [
-  "real estate CEO London site:linkedin.com/in",
-  "property group Managing Director London site:linkedin.com/in",
-  "real estate principal UK portfolio site:linkedin.com/in",
-  "real estate fund director Manchester site:linkedin.com/in",
-  "property investment CEO Birmingham site:linkedin.com/in",
-  "real estate principal Edinburgh site:linkedin.com/in",
-  "property portfolio director Bristol site:linkedin.com/in",
-  "real estate Managing Director Leeds site:linkedin.com/in",
-];
-
-const QUERY_POOL_SG = [
-  "real estate CEO Singapore site:linkedin.com/in",
-  "property principal Singapore site:linkedin.com/in",
-  "real estate Managing Director Singapore site:linkedin.com/in",
-  "real estate principal Amsterdam site:linkedin.com/in",
-  "property fund CEO Frankfurt site:linkedin.com/in",
-  "real estate director Paris site:linkedin.com/in",
-  "real estate portfolio owner Hong Kong site:linkedin.com/in",
-  "real estate fund principal New York site:linkedin.com/in",
-  "property portfolio CEO Miami site:linkedin.com/in",
+// ── QUERY ROTATION POOLS ──
+const QUERY_POOL = [
+  // UAE / Dubai — owner operators
+  "property investor Dubai portfolio site:linkedin.com/in",
+  "real estate investor Dubai site:linkedin.com/in",
+  "independent property developer Dubai site:linkedin.com/in",
+  "boutique real estate founder Dubai site:linkedin.com/in",
+  "private landlord Dubai investment site:linkedin.com/in",
+  "real estate investor Abu Dhabi site:linkedin.com/in",
+  "property portfolio owner UAE site:linkedin.com/in",
+  "family office real estate UAE site:linkedin.com/in",
+  "real estate entrepreneur Dubai site:linkedin.com/in",
+  "property developer founder Dubai site:linkedin.com/in",
+  // UK / London — owner operators
+  "property investor London portfolio site:linkedin.com/in",
+  "real estate investor London site:linkedin.com/in",
+  "independent property developer London site:linkedin.com/in",
+  "boutique property founder UK site:linkedin.com/in",
+  "private landlord London portfolio site:linkedin.com/in",
+  "property portfolio owner UK site:linkedin.com/in",
+  "family office real estate London site:linkedin.com/in",
+  "real estate entrepreneur UK site:linkedin.com/in",
+  "buy to let portfolio owner London site:linkedin.com/in",
+  "property developer founder Manchester site:linkedin.com/in",
+  // Singapore — owner operators
+  "property investor Singapore portfolio site:linkedin.com/in",
+  "real estate investor Singapore site:linkedin.com/in",
+  "independent developer Singapore site:linkedin.com/in",
+  "boutique real estate Singapore site:linkedin.com/in",
+  "family office real estate Singapore site:linkedin.com/in",
+  // US — owner operators
+  "real estate investor New York portfolio site:linkedin.com/in",
+  "property investor Miami portfolio site:linkedin.com/in",
+  "independent real estate developer Los Angeles site:linkedin.com/in",
+  "boutique property investor Chicago site:linkedin.com/in",
+  "family office real estate New York site:linkedin.com/in",
+  // EU — owner operators
+  "property investor Amsterdam portfolio site:linkedin.com/in",
+  "real estate investor Frankfurt site:linkedin.com/in",
+  "independent developer Paris site:linkedin.com/in",
+  "boutique property founder Berlin site:linkedin.com/in",
+  "family office real estate Amsterdam site:linkedin.com/in",
+  // Gulf expansion
+  "property investor Qatar portfolio site:linkedin.com/in",
+  "real estate investor Riyadh site:linkedin.com/in",
+  "independent developer Bahrain site:linkedin.com/in",
+  "property portfolio owner Kuwait site:linkedin.com/in",
+  // Asia expansion
+  "property investor Hong Kong portfolio site:linkedin.com/in",
+  "real estate investor Tokyo site:linkedin.com/in",
+  "boutique developer Singapore site:linkedin.com/in",
+  "family office real estate Hong Kong site:linkedin.com/in",
+  // Additional UAE depth
+  "real estate owner operator Dubai site:linkedin.com/in",
+  "property fund manager UAE boutique site:linkedin.com/in",
+  "residential portfolio owner Dubai site:linkedin.com/in",
+  "commercial property owner Dubai site:linkedin.com/in",
+  "mixed use developer Dubai independent site:linkedin.com/in"
 ];
 
 // ── NEWS QUERY POOL ──────────────────────────────────────────
 const NEWS_QUERY_POOL = [
-  "real estate CEO appointed Dubai 2026",
-  "property developer managing director UAE 2026",
-  "real estate principal acquisition London 2026",
-  "property fund CEO appointed Singapore 2026",
-  "real estate director appointed UK portfolio 2026",
-  "arabianbusiness.com real estate CEO director 2026",
-  "propertyweek.com managing director appointed 2026",
-  "zawya real estate CEO UAE director 2026",
-  "estatesgazette director real estate deal 2026",
-  "property CEO appointed portfolio acquisition 2026"
+  "independent property investor Dubai acquisition 2026",
+  "boutique real estate developer London expansion 2026",
+  "private landlord portfolio growth UAE 2026",
+  "family office real estate investment Singapore 2026",
+  "independent developer acquisition Abu Dhabi 2026",
+  "property investor portfolio expansion UK 2026",
+  "boutique developer new project Dubai 2026",
+  "private real estate investor growth London 2026",
+  "independent property portfolio UAE expansion 2026",
+  "family office property investment London 2026"
 ];
 
 // ============================================================
@@ -430,20 +454,15 @@ function bot1_findCandidates() {
   const index  = buildDedupIndex();
   const props  = PropertiesService.getScriptProperties();
   let added = 0, failures = 0;
-  let addedUAE = 0, addedUK = 0, addedSG = 0;
 
-  console.log("Bot 1 starting. Target: 1 UAE + 1 UK + 1 SG.");
+  console.log("Bot 1 starting. Target: 3 candidates from unified pool.");
 
-  // Rotate within each regional pool independently
-  const uaeIdx  = parseInt(props.getProperty("LAST_QUERY_UAE") || "0");
-  const ukIdx   = parseInt(props.getProperty("LAST_QUERY_UK")  || "0");
-  const sgIdx   = parseInt(props.getProperty("LAST_QUERY_SG")  || "0");
-  props.setProperty("LAST_QUERY_UAE", String((uaeIdx + 1) % QUERY_POOL_UAE.length));
-  props.setProperty("LAST_QUERY_UK",  String((ukIdx  + 1) % QUERY_POOL_UK.length));
-  props.setProperty("LAST_QUERY_SG",  String((sgIdx  + 1) % QUERY_POOL_SG.length));
+  // Rotate through unified query pool
+  let qIdx = parseInt(props.getProperty("LAST_QUERY_IDX") || "0");
+  const startIdx = qIdx;
 
-  // Helper: run a single regional query and add a candidate if found
-  function tryRegional(query, regionLabel, locationFallback) {
+  // Helper: run a single query and add a candidate if found
+  function tryQuery(query, regionLabel, locationFallback) {
     if (Date.now() - START > MAX_MS) return false;
     const results = serpSearch(query, "web");
     for (const item of results) {
@@ -452,7 +471,7 @@ function bot1_findCandidates() {
       if (!person) continue;
       if (isBlacklisted(person.company, "")) continue;
       if (isDuplicate(person.name, person.company, item.link, index)) continue;
-      const location = person.location || locationFallback;
+      const location = person.location || locationFallback || inferLocationFromQuery(query);
       sheet.appendRow([generateRowId(), person.name, person.title, person.company,
         location, item.link, item.link, "LINKEDIN", ""]);
       index.urls.add(item.link.toLowerCase());
@@ -464,57 +483,49 @@ function bot1_findCandidates() {
     return false;
   }
 
-  // SOURCE 1 — UAE/Gulf
-  console.log("--- SOURCE 1: UAE/Gulf ---");
-  const uaeQuery = QUERY_POOL_UAE[uaeIdx];
-  if (tryRegional(uaeQuery, "UAE", "Dubai, UAE")) {
-    addedUAE = 1;
-  } else {
-    // Fallback: try news for UAE
-    const newsOffset = uaeIdx % NEWS_QUERY_POOL.length;
-    for (const q of NEWS_QUERY_POOL.slice(newsOffset, newsOffset + 2)) {
-      if (addedUAE) break;
-      const results = serpSearch(q, "web");
+  // Try 3 queries from the pool (with news fallback on first miss)
+  for (let attempt = 0; attempt < 3 && (Date.now() - START) < MAX_MS; attempt++) {
+    const query = QUERY_POOL[qIdx % QUERY_POOL.length];
+    const location = inferLocationFromQuery(query);
+    console.log("--- ATTEMPT " + (attempt + 1) + ": " + query + " ---");
+    qIdx++;
+
+    if (tryQuery(query, location || "Global", location)) {
+      continue; // got one, move on
+    }
+
+    // News fallback
+    const newsOffset = qIdx % NEWS_QUERY_POOL.length;
+    for (const nq of NEWS_QUERY_POOL.slice(newsOffset, newsOffset + 2)) {
+      if (Date.now() - START > MAX_MS) break;
+      const results = serpSearch(nq, "web");
       for (const item of results) {
-        if (addedUAE) break;
         const person = extractPersonFromNews(item.title || "", item.snippet || "");
         if (!person || isBlacklisted(person.company, "") || isDuplicate(person.name, person.company, "", index)) continue;
         sheet.appendRow([generateRowId(), person.name, person.title, person.company,
-          person.location || inferLocationFromQuery(q), "", item.link, "NEWS", ""]);
+          person.location || inferLocationFromQuery(nq), "", item.link, "NEWS", ""]);
         index.hashes.add(person.name.toLowerCase() + "|" + person.company.toLowerCase());
-        addedUAE = 1; added++;
-        console.log("UAE/News: " + person.name + " | " + person.company);
+        added++;
+        console.log("News: " + person.name + " | " + person.company);
         Utilities.sleep(600);
+        break;
       }
+      if (added >= attempt + 1) break;
     }
-    if (!addedUAE) { failures++; console.log("UAE: no candidate found."); }
+
+    if (added < attempt + 1) {
+      failures++;
+      console.log("No candidate found for attempt " + (attempt + 1) + ".");
+    }
   }
 
-  // SOURCE 2 — UK
-  console.log("--- SOURCE 2: UK ---");
-  const ukQuery = QUERY_POOL_UK[ukIdx];
-  if (tryRegional(ukQuery, "UK", "London, UK")) {
-    addedUK = 1;
-  } else {
-    failures++; console.log("UK: no candidate found.");
-  }
-
-  // SOURCE 3 — SG/EU/US
-  console.log("--- SOURCE 3: SG/EU/US ---");
-  const sgQuery = QUERY_POOL_SG[sgIdx];
-  const sgLocation = sgQuery.includes("Singapore") || sgQuery.includes("Hong Kong") ? "Singapore"
-    : sgQuery.includes("Amsterdam") || sgQuery.includes("Frankfurt") || sgQuery.includes("Paris") ? "Europe"
-    : "United States";
-  if (tryRegional(sgQuery, "SG/EU/US", sgLocation)) {
-    addedSG = 1;
-  } else {
-    failures++; console.log("SG/EU/US: no candidate found.");
-  }
+  // Advance index by how many we consumed (wrap around)
+  props.setProperty("LAST_QUERY_IDX", String(qIdx % QUERY_POOL.length));
 
   const execTime = Math.round((Date.now() - START) / 1000);
   writeLog("BOT1", added + failures, added, failures, ["SERP_KEY_1-3"], execTime,
-    "UAE:" + addedUAE + " UK:" + addedUK + " SG:" + addedSG);
-  console.log("Bot 1 done. Added: " + added + "/3  Time: " + execTime + "s");
+    "queries:" + (qIdx - startIdx));
+  console.log("Bot 1 done. Added: " + added + "  Time: " + execTime + "s");
 }
 
 function extractPersonFromSnippet(title, snippet) {
