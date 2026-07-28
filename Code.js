@@ -1121,11 +1121,34 @@ CANDIDATE BASELINE (confirmed by Bot 1 from LinkedIn — treat as verified):
 Name: ${name} | Title: ${title} | Company: ${company} | Location: ${location}
 
 SCORING — apply in this order:
-HIGH = External source confirms at least one hard fact: named asset count, AUM/deal value with currency+number, specific named properties, or recent named acquisition/expansion. Title must be C-suite/MD/Principal/Owner/Partner/Chairman. Premium market (UAE/UK/SG/US/EU) only.
-MEDIUM = Senior title (Managing Director, CEO, Principal, Director, Chairman, Partner, Owner, Head of, CIO, COO, CFO, VP, President) AND premium market (UAE/UK/SG/US/EU/HK) confirmed from ANY data including the candidate baseline above. No external portfolio numbers required — Bot 1 already confirmed the profile from LinkedIn.
-LOW = Junior title only (Analyst, Associate, Coordinator, Assistant, Broker, Agent, Executive), OR clearly wrong/non-premium market, OR profile is obviously irrelevant.
+SCORE CRITERIA — NEW TARGET PROFILE:
+We are no longer targeting large institutional firms.
+Our target is the owner-operator: a private individual or small team managing 10-40 properties personally across 1-3 markets, with no dedicated IT team, no existing dashboard infrastructure, and no full-time data analyst.
 
-CRITICAL RULE: Do NOT score LOW simply because no external article or content was found. LinkedIn-sourced candidates often have no press coverage — that is expected. If the candidate has a senior title in a premium market (from their own profile), score at least MEDIUM.
+Score HIGH when ALL of these are true:
+- Individual owner or founder — not an employee of a large firm
+- Personally manages or owns 10+ properties or 2+ active projects
+- No visible IT team, BI tool, or tech infrastructure mentioned
+- Operating across more than one location or asset class
+- Growth signal present — new acquisition, new project, expansion
+
+Score MEDIUM when:
+- Right profile (owner-operator, small team) but portfolio size unclear
+- OR right size but only one market/location
+- OR growth signal present but scale below threshold
+
+Score LOW when:
+- Employee or agent at a large firm — not an owner
+- Single property or very small scale
+- Large institutional firm with existing tech infrastructure
+- Insufficient public information to judge
+
+Flag immediately as DISCARD if:
+- They are a broker, agent, or consultant working for others
+- They work at a major institutional developer (Emaar, DAMAC, Aldar, Berkeley Group, etc.)
+- They clearly have an existing data team or BI infrastructure
+
+CRITICAL RULE: Do NOT score LOW simply because no external article or content was found. LinkedIn-sourced candidates often have no press coverage — that is expected. If the candidate fits the owner-operator profile from their own profile, score at least MEDIUM.
 
 FIELDS TO EXTRACT:
 research — 4 sentences maximum. Cover: (1) who they are and what the company does, (2) portfolio scale with exact numbers if stated in source, (3) named properties/locations/markets if mentioned, (4) most recent deal, expansion, or appointment. Write plainly — no adjectives, no superlatives. If no external content found, summarise what can be inferred from the candidate profile alone.
@@ -1526,6 +1549,16 @@ ${WRONG_TONE_EXAMPLE}
 
 ${RIGHT_TONE_EXAMPLE}
 
+PROSPECT CONTEXT:
+This person is an owner-operator — not a corporate executive.
+They personally manage their portfolio. They feel the operational pain directly. They are not being served by an analyst or IT team.
+The problem we are solving is not enterprise data architecture.
+It is replacing the function of a full-time data analyst with a single private dashboard — cleaner, always live, no HR overhead.
+
+A full-time junior data analyst in Dubai costs AED 8,000-15,000/month.
+We replace that entire function. That is the value frame.
+Never state this explicitly in the email. But write from this understanding — the pain is personal, the relief is immediate.
+
 RECIPIENT: ${name}, ${title} at ${company} (${market} market)
 RESEARCH NOTES: ${research}
 ${deep ? "DEEP RESEARCH:\n" + deep : ""}
@@ -1534,18 +1567,32 @@ FOOTER FOR THIS MARKET: ${footer.trim()}`;
       const draftAText = callAIEmail(base + `
 
 TASK — DRAFT A (from director@phelwick.pro):
-Write the email following the DRAFT A calibration example exactly. Same format, different recipient.
+REVISED DRAFT A RULES:
+- Opens with first name only, full stop.
+- References a specific, real, verifiable fact about their portfolio — a property count, a market expansion, a new project.
+- Second line names the specific operational pain that comes with managing that personally — not abstractly.
+  Examples of correct pain language:
+  "tracking yield across 23 units from a shared spreadsheet"
+  "consolidating occupancy data across Dubai Marina and JVC manually"
+  "managing cash flow across three markets without a unified view"
+- Third line: Phelwick & Co. works with a small number of principals on exactly this — one clean dashboard, maintained by us.
+- Fourth line: If this is a conversation worth having, we are easy to reach.
+- Under 100 words. Sign off: Phelwick & Co.
 
-Line 1: Recipient's first name only, full stop. Extract the first name from RECIPIENT.
-Paragraph 1: Start with "Your" — state one specific, verifiable move or fact from RESEARCH NOTES or DEEP RESEARCH (a named expansion, acquisition, geographic push, portfolio move, recent deal — something real and checkable). Follow with the operational consequence in precise technical terms: name the actual things that break — transaction records, yield models, deal flow, subledgers, asset registers, market-positioning data. Never use generic terms.
-Blank line.
-Paragraph 2: Three short sentences — what Phelwick works on and who it works with, what Phelwick is not, what Phelwick does not do.
-Blank line.
-Paragraph 3: One sentence. Decision belongs with them. No ask, no pressure, no link.
-Sign off: Phelwick & Co.
-Blank line then market footer.
+EXAMPLE OF CORRECT DRAFT A FOR THIS TARGET:
+"Hassan.
 
-CRITICAL: The fact in Paragraph 1 must come directly from RESEARCH NOTES or DEEP RESEARCH and must be specific and verifiable. If no such fact exists, output only this exact word and nothing else:
+Managing 23 units across Dubai Marina and Business Bay from a single spreadsheet is the kind of operational load that quietly becomes the ceiling on what you can add next.
+
+Phelwick & Co. works with a small number of principals on exactly this — replacing that entire layer with a single private dashboard, maintained by us.
+
+If this is a conversation worth having, we are easy to reach.
+
+Phelwick & Co.
+
+Should you prefer not to receive further correspondence, do let us know."
+
+CRITICAL: The fact must come directly from RESEARCH NOTES or DEEP RESEARCH and must be specific and verifiable. If no such fact exists, output only this exact word and nothing else:
 NEEDS_MANUAL_REVIEW
 
 Under 100 words excluding footer. No subject line. No labels. Return plain text only.`);
@@ -1559,15 +1606,16 @@ Under 100 words excluding footer. No subject line. No labels. Return plain text 
       const draftBText = callAIEmail(base + `
 
 TASK — DRAFT B (from partnerships@phelwick.pro):
-Write a meaningfully different email following the DRAFT B calibration example. Same structure as Draft A, different technical angle on the operational consequence.
-
-If Draft A named the data layer, yield models, and transaction records — Draft B should name deal flow sequencing, counterparty intelligence, LP reporting cadences, or market-positioning architecture. If Draft A focused on intelligence infrastructure, Draft B should focus on the transactional and reporting layer. Use whichever angle is most grounded in the research data available.
-
-Same format: first name on line 1, Your [fact] + [different technical consequence], Phelwick two or three sentences, decision with them, sign off, footer.
+REVISED DRAFT B RULES:
+- Opens with the operational pain angle first — no name.
+- Names the specific constraint that personal portfolio management creates at this scale.
+- References their portfolio or activity second.
+- Positions Phelwick as replacing the analyst function entirely — one dashboard, no hire needed.
+- Under 120 words. Sign off: Phelwick & Co.
 
 CRITICAL: Same verifiable fact requirement as Draft A. If no verifiable fact exists, output only: NEEDS_MANUAL_REVIEW
 
-Under 100 words excluding footer. No subject line. No labels. Return plain text only.`);
+Under 120 words excluding footer. No subject line. No labels. Return plain text only.`);
 
       if (draftBText === 'NEEDS_MANUAL_REVIEW') {
         sheet.getRange(i+1, PIPE.NOTES).setValue('NEEDS_MANUAL_REVIEW — no verifiable fact found for email opener');
