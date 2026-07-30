@@ -38,76 +38,78 @@ const MARKET_TZ = { UAE:"Asia/Dubai", UK:"Europe/London", SG:"Asia/Singapore", U
 
 // ── QUERY ROTATION POOLS ──
 const QUERY_POOL = [
-  // UAE / Dubai — owner operators
-  "property investor Dubai portfolio site:linkedin.com/in",
-  "real estate investor Dubai site:linkedin.com/in",
-  "independent property developer Dubai site:linkedin.com/in",
-  "boutique real estate founder Dubai site:linkedin.com/in",
-  "private landlord Dubai investment site:linkedin.com/in",
-  "real estate investor Abu Dhabi site:linkedin.com/in",
-  "property portfolio owner UAE site:linkedin.com/in",
-  "family office real estate UAE site:linkedin.com/in",
-  "real estate entrepreneur Dubai site:linkedin.com/in",
-  "property developer founder Dubai site:linkedin.com/in",
-  // UK / London — owner operators
-  "property investor London portfolio site:linkedin.com/in",
-  "real estate investor London site:linkedin.com/in",
-  "independent property developer London site:linkedin.com/in",
-  "boutique property founder UK site:linkedin.com/in",
-  "private landlord London portfolio site:linkedin.com/in",
-  "property portfolio owner UK site:linkedin.com/in",
-  "family office real estate London site:linkedin.com/in",
-  "real estate entrepreneur UK site:linkedin.com/in",
-  "buy to let portfolio owner London site:linkedin.com/in",
-  "property developer founder Manchester site:linkedin.com/in",
-  // Singapore — owner operators
-  "property investor Singapore portfolio site:linkedin.com/in",
-  "real estate investor Singapore site:linkedin.com/in",
-  "independent developer Singapore site:linkedin.com/in",
-  "boutique real estate Singapore site:linkedin.com/in",
-  "family office real estate Singapore site:linkedin.com/in",
-  // US — owner operators
-  "real estate investor New York portfolio site:linkedin.com/in",
-  "property investor Miami portfolio site:linkedin.com/in",
-  "independent real estate developer Los Angeles site:linkedin.com/in",
-  "boutique property investor Chicago site:linkedin.com/in",
-  "family office real estate New York site:linkedin.com/in",
-  // EU — owner operators
-  "property investor Amsterdam portfolio site:linkedin.com/in",
-  "real estate investor Frankfurt site:linkedin.com/in",
-  "independent developer Paris site:linkedin.com/in",
-  "boutique property founder Berlin site:linkedin.com/in",
-  "family office real estate Amsterdam site:linkedin.com/in",
-  // Gulf expansion
-  "property investor Qatar portfolio site:linkedin.com/in",
-  "real estate investor Riyadh site:linkedin.com/in",
-  "independent developer Bahrain site:linkedin.com/in",
-  "property portfolio owner Kuwait site:linkedin.com/in",
-  // Asia expansion
-  "property investor Hong Kong portfolio site:linkedin.com/in",
-  "real estate investor Tokyo site:linkedin.com/in",
-  "boutique developer Singapore site:linkedin.com/in",
-  "family office real estate Hong Kong site:linkedin.com/in",
+  // UAE — building owners and holding companies
+  "residential tower owner Dubai site:linkedin.com/in",
+  "building owner Dubai family holding site:linkedin.com/in",
+  "property management director Dubai tower site:linkedin.com/in",
+  "real estate holding company owner UAE site:linkedin.com/in",
+  "residential compound owner Abu Dhabi site:linkedin.com/in",
+  "mixed use building owner Dubai site:linkedin.com/in",
+  "property holding director Sharjah site:linkedin.com/in",
+  "building owner Ajman residential site:linkedin.com/in",
+  "family real estate holding Dubai director site:linkedin.com/in",
+  "residential tower director UAE site:linkedin.com/in",
+  // UAE — trade press and DLD
+  "site:arabianbusiness.com residential tower owner Dubai",
+  "site:gulfnews.com building owner residential tower UAE",
+  "site:thenationalnews.com property owner tower Dubai family",
+  "site:zawya.com residential tower owner UAE holding",
+  "site:propertyfinder.ae/news building owner Dubai",
+  // Saudi / Gulf
+  "residential tower owner Riyadh site:linkedin.com/in",
+  "building owner Jeddah family holding site:linkedin.com/in",
+  "residential compound owner Kuwait site:linkedin.com/in",
+  "property holding director Bahrain site:linkedin.com/in",
+  "building owner Saudi Arabia residential site:linkedin.com/in",
+  // UK
+  "residential tower owner London site:linkedin.com/in",
+  "building owner Manchester residential site:linkedin.com/in",
+  "property holding director London site:linkedin.com/in",
+  "residential block owner UK family site:linkedin.com/in",
+  "apartment block owner London site:linkedin.com/in",
+  // Singapore
+  "residential building owner Singapore site:linkedin.com/in",
+  "property holding director Singapore site:linkedin.com/in",
+  "strata building owner Singapore site:linkedin.com/in",
   // Additional UAE depth
-  "real estate owner operator Dubai site:linkedin.com/in",
-  "property fund manager UAE boutique site:linkedin.com/in",
-  "residential portfolio owner Dubai site:linkedin.com/in",
-  "commercial property owner Dubai site:linkedin.com/in",
-  "mixed use developer Dubai independent site:linkedin.com/in"
+  "labour accommodation owner UAE site:linkedin.com/in",
+  "staff accommodation director Dubai site:linkedin.com/in",
+  "service apartment building owner Dubai site:linkedin.com/in",
+  "commercial building owner Dubai family site:linkedin.com/in",
+  "mixed use tower owner Abu Dhabi site:linkedin.com/in",
+  "property holding group director UAE site:linkedin.com/in",
+  "residential portfolio holding Dubai site:linkedin.com/in",
+  "building management director Dubai site:linkedin.com/in",
+  "real estate family office UAE tower site:linkedin.com/in",
+  "private building owner Dubai residential site:linkedin.com/in",
+  "tower owner operator Dubai site:linkedin.com/in",
+  // Gulf expansion
+  "residential tower owner Oman site:linkedin.com/in",
+  "building owner Qatar family site:linkedin.com/in",
+  "compound owner Abu Dhabi holding site:linkedin.com/in",
+  "property holding director Qatar site:linkedin.com/in",
+  "residential building owner Bahrain site:linkedin.com/in",
+  // Press — building scale signals
+  "site:arabianbusiness.com tower units residential owner 2026",
+  "site:gulfbusiness.com residential building owner family 2026",
+  "site:thenationalnews.com residential compound owner Dubai 2026",
+  "site:zawya.com tower owner holding company UAE 2026",
+  "site:propertieu.com residential building owner 2026",
+  "site:businesstimes.com.sg residential tower owner Singapore 2026"
 ];
 
 // ── NEWS QUERY POOL ──────────────────────────────────────────
 const NEWS_QUERY_POOL = [
-  "independent property investor Dubai acquisition 2026",
-  "boutique real estate developer London expansion 2026",
-  "private landlord portfolio growth UAE 2026",
-  "family office real estate investment Singapore 2026",
-  "independent developer acquisition Abu Dhabi 2026",
-  "property investor portfolio expansion UK 2026",
-  "boutique developer new project Dubai 2026",
-  "private real estate investor growth London 2026",
-  "independent property portfolio UAE expansion 2026",
-  "family office property investment London 2026"
+  "residential tower owner Dubai family holding 2026",
+  "building owner UAE compound 100 units 2026",
+  "property holding company UAE residential tower 2026",
+  "family owned residential building Dubai 2026",
+  "residential compound owner Abu Dhabi 2026",
+  "private building owner Saudi Arabia residential 2026",
+  "tower owner operator UAE 2026",
+  "residential block owner London family 2026",
+  "building owner Singapore residential 2026",
+  "labour accommodation owner UAE 2026"
 ];
 
 // ============================================================
@@ -1121,34 +1123,37 @@ CANDIDATE BASELINE (confirmed by Bot 1 from LinkedIn — treat as verified):
 Name: ${name} | Title: ${title} | Company: ${company} | Location: ${location}
 
 SCORING — apply in this order:
-SCORE CRITERIA — NEW TARGET PROFILE:
-We are no longer targeting large institutional firms.
-Our target is the owner-operator: a private individual or small team managing 10-40 properties personally across 1-3 markets, with no dedicated IT team, no existing dashboard infrastructure, and no full-time data analyst.
+SCORE CRITERIA:
+We target owners of large residential or mixed-use buildings.
+The operational pain is managing 100-1000+ units without proper
+infrastructure — tenancy data, service charges, maintenance,
+occupancy tracking all fragmented across manual systems.
 
 Score HIGH when ALL of these are true:
-- Individual owner or founder — not an employee of a large firm
-- Personally manages or owns 10+ properties or 2+ active projects
-- No visible IT team, BI tool, or tech infrastructure mentioned
-- Operating across more than one location or asset class
-- Growth signal present — new acquisition, new project, expansion
+- Individual, family, or small private group owns or operates
+  a building or compound with 100+ residential or mixed units
+- No sophisticated property management platform visible
+  (no mention of Yardi, MRI, SAP, Oracle, or dedicated tech team)
+- Owner or director is personally involved in operations
+- Primary markets: UAE, Saudi, Kuwait, Bahrain, UK, Singapore
 
 Score MEDIUM when:
-- Right profile (owner-operator, small team) but portfolio size unclear
-- OR right size but only one market/location
-- OR growth signal present but scale below threshold
+- Right profile but unit count unclear or unconfirmed
+- OR right size but only one data source available
+- OR signals of large building but ownership structure unclear
 
 Score LOW when:
-- Employee or agent at a large firm — not an owner
-- Single property or very small scale
-- Large institutional firm with existing tech infrastructure
-- Insufficient public information to judge
+- Insufficient public information to confirm unit scale
+- Small portfolio under 50 units confirmed
+- Pure land owner with no operational asset
 
-Flag immediately as DISCARD if:
-- They are a broker, agent, or consultant working for others
-- They work at a major institutional developer (Emaar, DAMAC, Aldar, Berkeley Group, etc.)
-- They clearly have an existing data team or BI infrastructure
+Flag as DISCARD when there is POSITIVE EVIDENCE of:
+- Broker, agent, or consultant — not an owner
+- Large institutional developer with IT team
+- Existing sophisticated property management platform confirmed
+- Company with 50+ employees
 
-CRITICAL RULE: Do NOT score LOW simply because no external article or content was found. LinkedIn-sourced candidates often have no press coverage — that is expected. If the candidate fits the owner-operator profile from their own profile, score at least MEDIUM.
+CRITICAL RULE: Do NOT score LOW simply because no external article or content was found. LinkedIn-sourced candidates often have no press coverage — that is expected. If the candidate fits the building owner profile from their own profile, score at least MEDIUM.
 
 FIELDS TO EXTRACT:
 research — 4 sentences maximum. Cover: (1) who they are and what the company does, (2) portfolio scale with exact numbers if stated in source, (3) named properties/locations/markets if mentioned, (4) most recent deal, expansion, or appointment. Write plainly — no adjectives, no superlatives. If no external content found, summarise what can be inferred from the candidate profile alone.
@@ -1550,14 +1555,33 @@ ${WRONG_TONE_EXAMPLE}
 ${RIGHT_TONE_EXAMPLE}
 
 PROSPECT CONTEXT:
-This person is an owner-operator — not a corporate executive.
-They personally manage their portfolio. They feel the operational pain directly. They are not being served by an analyst or IT team.
-The problem we are solving is not enterprise data architecture.
-It is replacing the function of a full-time data analyst with a single private dashboard — cleaner, always live, no HR overhead.
+This person owns or operates a large residential or mixed-use
+building — typically 100 to 1000+ units. They are not a
+corporate executive with an IT department. They are a private
+owner, family group director, or holding company MD who manages
+this asset personally with a small team.
 
-A full-time junior data analyst in Dubai costs AED 8,000-15,000/month.
-We replace that entire function. That is the value frame.
-Never state this explicitly in the email. But write from this understanding — the pain is personal, the relief is immediate.
+The operational reality:
+- Tenancy renewals tracked in Excel or paper
+- Service charge collection managed manually
+- Maintenance requests coming through WhatsApp
+- Occupancy data scattered across property manager files
+- No single view of the entire building's performance
+- No dashboard. No live data. No consolidated intelligence.
+
+What Phelwick provides:
+One private dashboard — built for this building specifically,
+hosted on a private subdomain, updated automatically,
+maintained entirely by us. No IT team required. No software
+to learn. One screen that shows everything.
+
+The value is not "data architecture."
+The value is: for the first time, they see their entire
+building in one place. Live. Always current.
+
+Never state the value this explicitly in the email.
+Write from this understanding — let the specific operational
+detail do the work.
 
 RECIPIENT: ${name}, ${title} at ${company} (${market} market)
 RESEARCH NOTES: ${research}
@@ -1567,35 +1591,47 @@ FOOTER FOR THIS MARKET: ${footer.trim()}`;
       const draftAText = callAIEmail(base + `
 
 TASK — DRAFT A (from director@phelwick.pro):
-REVISED DRAFT A RULES:
+DRAFT A RULES:
 - Opens with first name only, full stop.
-- References a specific, real, verifiable fact about their portfolio — a property count, a market expansion, a new project.
-- Second line names the specific operational pain that comes with managing that personally — not abstractly.
-  Examples of correct pain language:
-  "tracking yield across 23 units from a shared spreadsheet"
-  "consolidating occupancy data across Dubai Marina and JVC manually"
-  "managing cash flow across three markets without a unified view"
-- Third line: Phelwick & Co. works with a small number of principals on exactly this — one clean dashboard, maintained by us.
-- Fourth line: If this is a conversation worth having, we are easy to reach.
-- Under 100 words. Sign off: Phelwick & Co.
+- Second line: one specific, real, verifiable fact about their
+  building or portfolio — unit count, building name, location,
+  recent acquisition or development. Must come from Research
+  Notes or Deep Research. Never invented.
+- Third line: name the specific operational chaos that comes
+  with managing that many units manually. Be precise:
+  "900 units of tenancy data across 30 floors with no
+  consolidated view"
+  "service charge cycles, maintenance queues, and occupancy
+  variance that no spreadsheet was built to hold at this scale"
+- Fourth line: Phelwick & Co. works with a small number of
+  building principals on exactly this.
+- Fifth line: If this is a conversation worth having,
+  we are easy to reach.
+- Under 110 words. Sign off: Phelwick & Co.
 
-EXAMPLE OF CORRECT DRAFT A FOR THIS TARGET:
-"Hassan.
+EXAMPLE DRAFT A:
+"Khalid.
 
-Managing 23 units across Dubai Marina and Business Bay from a single spreadsheet is the kind of operational load that quietly becomes the ceiling on what you can add next.
+Bin Shabib Mall's 900-unit residential tower generates the kind
+of operational data — tenancy renewals, service charge cycles,
+maintenance requests, occupancy variance floor by floor — that
+no spreadsheet was designed to hold at this scale.
 
-Phelwick & Co. works with a small number of principals on exactly this — replacing that entire layer with a single private dashboard, maintained by us.
+Phelwick & Co. works with a small number of building principals
+on exactly this — one private dashboard, built for your asset,
+maintained by us.
 
 If this is a conversation worth having, we are easy to reach.
 
 Phelwick & Co.
 
-Should you prefer not to receive further correspondence, do let us know."
+Should you prefer not to receive further correspondence,
+do let us know."
 
 CRITICAL: The fact must come directly from RESEARCH NOTES or DEEP RESEARCH and must be specific and verifiable. If no such fact exists, output only this exact word and nothing else:
 NEEDS_MANUAL_REVIEW
 
-Under 100 words excluding footer. No subject line. No labels. Return plain text only.`);
+Under 110 words excluding footer. No subject line. No labels. Return plain text only.`);
 
       if (draftAText === 'NEEDS_MANUAL_REVIEW') {
         sheet.getRange(i+1, PIPE.NOTES).setValue('NEEDS_MANUAL_REVIEW — no verifiable fact found for email opener');
@@ -1606,16 +1642,38 @@ Under 100 words excluding footer. No subject line. No labels. Return plain text 
       const draftBText = callAIEmail(base + `
 
 TASK — DRAFT B (from partnerships@phelwick.pro):
-REVISED DRAFT B RULES:
-- Opens with the operational pain angle first — no name.
-- Names the specific constraint that personal portfolio management creates at this scale.
-- References their portfolio or activity second.
-- Positions Phelwick as replacing the analyst function entirely — one dashboard, no hire needed.
-- Under 120 words. Sign off: Phelwick & Co.
+DRAFT B RULES:
+- Opens with the operational chaos angle — no name.
+- Names the specific data problem that scale of building creates.
+- References their building or portfolio second.
+- Positions Phelwick as providing one private dashboard —
+  built for this building, maintained by us.
+- Under 130 words. Sign off: Phelwick & Co.
+
+EXAMPLE DRAFT B:
+"Buildings managing 500+ residential units across active
+tenancy cycles eventually reach a point where fragmented
+operational data becomes the constraint on everything —
+renewals slip, service charges lag, maintenance queues
+build without visibility.
+
+Al Barsha Tower's mixed residential and retail portfolio
+sits at exactly this inflection point.
+
+Phelwick & Co. provides one private dashboard — built
+for the asset, updated automatically, maintained entirely
+by us.
+
+We would welcome a brief conversation at your convenience.
+
+Phelwick & Co.
+
+Should you prefer not to receive further correspondence,
+do let us know."
 
 CRITICAL: Same verifiable fact requirement as Draft A. If no verifiable fact exists, output only: NEEDS_MANUAL_REVIEW
 
-Under 120 words excluding footer. No subject line. No labels. Return plain text only.`);
+Under 130 words excluding footer. No subject line. No labels. Return plain text only.`);
 
       if (draftBText === 'NEEDS_MANUAL_REVIEW') {
         sheet.getRange(i+1, PIPE.NOTES).setValue('NEEDS_MANUAL_REVIEW — no verifiable fact found for email opener');
