@@ -34,7 +34,7 @@ const MODEL_JSON  = "mistralai/mistral-7b-instruct:free";
 const MODEL_DRAFT = "nvidia/nemotron-3-ultra-550b-a55b:free";
 
 // ── MARKET TIMEZONES ────────────────────────────────────────
-const MARKET_TZ = { UAE:"Asia/Dubai", UK:"Europe/London", SG:"Asia/Singapore", US:"America/New_York", EU:"Europe/Berlin" };
+const MARKET_TZ = { UAE:"Asia/Dubai", UK:"Europe/London", SG:"Asia/Singapore", US:"America/New_York", EU:"Europe/Berlin", SAUDI:"Asia/Riyadh", GULF:"Asia/Dubai" };
 
 // ── QUERY ROTATION POOLS ──
 const QUERY_POOL = [
@@ -2116,6 +2116,8 @@ function doPost(e) {
     if (action === 'overrideScore')        return _jsonResp(apiOverrideScore(body));
     if (action === 'discardPipeline')      return _jsonResp(apiDiscardPipeline(body));
     if (action === 'undoDiscardPipeline')  return _jsonResp(apiUndoDiscardPipeline(body));
+    if (action === 'manualAddToPipeline')  return _jsonResp(apiManualAddToPipeline(body));
+    if (action === 'undoManualAdd')        return _jsonResp(apiUndoManualAdd(body));
     return _jsonResp({ error: 'unknown action: ' + action });
   } catch (err) {
     return _jsonResp({ error: err.message });
@@ -2294,6 +2296,48 @@ function apiDiscardPipeline(body) {
 function apiUndoDiscardPipeline(body) {
   SHEET(S_PIPE).getRange(body.rowIndex, PIPE.CLIENT_STATUS).setValue('');
   return { ok: true };
+}
+
+function apiManualAddToPipeline(body) {
+  const name         = String(body.name         || '').trim();
+  const title        = String(body.title        || '').trim();
+  const company      = String(body.company      || '').trim();
+  const location     = String(body.location     || '').trim();
+  const market       = String(body.market       || '').trim();
+  const linkedin     = String(body.linkedin     || '').trim();
+  const email        = String(body.email        || '').trim();
+  const deepResearch = String(body.deepResearch || '').trim();
+  if (!name || !title || !company) throw new Error('Name, title and company are required');
+
+  const rowId    = generateRowId();
+  const emptyRow = new Array(31).fill("");
+  emptyRow[PIPE.ROW_ID      - 1] = rowId;
+  emptyRow[PIPE.NAME        - 1] = name;
+  emptyRow[PIPE.TITLE       - 1] = title;
+  emptyRow[PIPE.COMPANY     - 1] = company;
+  emptyRow[PIPE.LOCATION    - 1] = location;
+  emptyRow[PIPE.LINKEDIN    - 1] = linkedin;
+  emptyRow[PIPE.EMAIL       - 1] = email;
+  emptyRow[PIPE.EMAIL_CONF  - 1] = email ? 0 : '';
+  emptyRow[PIPE.SCORE       - 1] = 'HIGH';
+  emptyRow[PIPE.RESEARCH_OK - 1] = 'OK';
+  emptyRow[PIPE.DEEP        - 1] = deepResearch;
+  emptyRow[PIPE.MARKET      - 1] = market || detectMarket(location);
+  emptyRow[PIPE.SOURCE_TAG  - 1] = 'MANUAL';
+  SHEET(S_PIPE).appendRow(emptyRow);
+  return { ok: true, rowId: rowId };
+}
+
+function apiUndoManualAdd(body) {
+  const sheet = SHEET(S_PIPE);
+  const data  = sheet.getDataRange().getValues();
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][PIPE.ROW_ID - 1]) === String(body.rowId)) {
+      sheet.deleteRow(i + 1);
+      return { ok: true };
+    }
+  }
+  throw new Error('Row not found');
 }
 
 function apiApproveFollowup(body) {
