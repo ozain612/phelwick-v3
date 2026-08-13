@@ -38,78 +38,76 @@ const MARKET_TZ = { UAE:"Asia/Dubai", UK:"Europe/London", SG:"Asia/Singapore", U
 
 // ── QUERY ROTATION POOLS ──
 const QUERY_POOL = [
-  // UAE — building owners and holding companies
-  "residential tower owner Dubai site:linkedin.com/in",
-  "building owner Dubai family holding site:linkedin.com/in",
-  "property management director Dubai tower site:linkedin.com/in",
-  "real estate holding company owner UAE site:linkedin.com/in",
-  "residential compound owner Abu Dhabi site:linkedin.com/in",
-  "mixed use building owner Dubai site:linkedin.com/in",
-  "property holding director Sharjah site:linkedin.com/in",
-  "building owner Ajman residential site:linkedin.com/in",
-  "family real estate holding Dubai director site:linkedin.com/in",
-  "residential tower director UAE site:linkedin.com/in",
-  // UAE — trade press and DLD
-  "site:arabianbusiness.com residential tower owner Dubai",
-  "site:gulfnews.com building owner residential tower UAE",
-  "site:thenationalnews.com property owner tower Dubai family",
-  "site:zawya.com residential tower owner UAE holding",
-  "site:propertyfinder.ae/news building owner Dubai",
+  // UAE — rental portfolio owners
+  "rental portfolio owner Dubai site:linkedin.com/in",
+  "property rental director Dubai site:linkedin.com/in",
+  "car rental owner fleet Dubai site:linkedin.com/in",
+  "rental company founder UAE site:linkedin.com/in",
+  "apartment rental owner Dubai site:linkedin.com/in",
+  "equipment rental director UAE site:linkedin.com/in",
+  "rental portfolio investor Abu Dhabi site:linkedin.com/in",
+  "property rental owner Sharjah site:linkedin.com/in",
+  "rental fleet owner Dubai site:linkedin.com/in",
+  "short term rental owner Dubai site:linkedin.com/in",
+  "holiday rental portfolio Dubai site:linkedin.com/in",
+  "retail rental owner UAE site:linkedin.com/in",
+  "office rental director Dubai site:linkedin.com/in",
+  "labour accommodation rental UAE site:linkedin.com/in",
+  "mixed rental portfolio owner Dubai site:linkedin.com/in",
   // Saudi / Gulf
-  "residential tower owner Riyadh site:linkedin.com/in",
-  "building owner Jeddah family holding site:linkedin.com/in",
-  "residential compound owner Kuwait site:linkedin.com/in",
-  "property holding director Bahrain site:linkedin.com/in",
-  "building owner Saudi Arabia residential site:linkedin.com/in",
+  "rental portfolio owner Riyadh site:linkedin.com/in",
+  "property rental director Jeddah site:linkedin.com/in",
+  "car rental owner Saudi Arabia site:linkedin.com/in",
+  "rental company founder Kuwait site:linkedin.com/in",
+  "apartment rental owner Bahrain site:linkedin.com/in",
   // UK
-  "residential tower owner London site:linkedin.com/in",
-  "building owner Manchester residential site:linkedin.com/in",
-  "property holding director London site:linkedin.com/in",
-  "residential block owner UK family site:linkedin.com/in",
-  "apartment block owner London site:linkedin.com/in",
+  "rental portfolio owner London site:linkedin.com/in",
+  "property rental director Manchester site:linkedin.com/in",
+  "buy to let rental owner UK site:linkedin.com/in",
+  "rental portfolio investor London site:linkedin.com/in",
+  "short term rental owner London site:linkedin.com/in",
+  "HMO rental owner UK site:linkedin.com/in",
+  "rental fleet owner UK site:linkedin.com/in",
+  "equipment rental director London site:linkedin.com/in",
   // Singapore
-  "residential building owner Singapore site:linkedin.com/in",
-  "property holding director Singapore site:linkedin.com/in",
-  "strata building owner Singapore site:linkedin.com/in",
+  "rental portfolio owner Singapore site:linkedin.com/in",
+  "property rental director Singapore site:linkedin.com/in",
+  "car rental owner Singapore site:linkedin.com/in",
+  "short term rental owner Singapore site:linkedin.com/in",
+  // US
+  "rental portfolio owner New York site:linkedin.com/in",
+  "property rental director Miami site:linkedin.com/in",
+  "car rental owner Los Angeles site:linkedin.com/in",
+  "rental fleet director Chicago site:linkedin.com/in",
+  "short term rental owner Miami site:linkedin.com/in",
+  // EU
+  "rental portfolio owner Amsterdam site:linkedin.com/in",
+  "property rental director Berlin site:linkedin.com/in",
+  "car rental owner Paris site:linkedin.com/in",
+  "rental portfolio investor Frankfurt site:linkedin.com/in",
   // Additional UAE depth
-  "labour accommodation owner UAE site:linkedin.com/in",
-  "staff accommodation director Dubai site:linkedin.com/in",
-  "service apartment building owner Dubai site:linkedin.com/in",
-  "commercial building owner Dubai family site:linkedin.com/in",
-  "mixed use tower owner Abu Dhabi site:linkedin.com/in",
-  "property holding group director UAE site:linkedin.com/in",
-  "residential portfolio holding Dubai site:linkedin.com/in",
-  "building management director Dubai site:linkedin.com/in",
-  "real estate family office UAE tower site:linkedin.com/in",
-  "private building owner Dubai residential site:linkedin.com/in",
-  "tower owner operator Dubai site:linkedin.com/in",
-  // Gulf expansion
-  "residential tower owner Oman site:linkedin.com/in",
-  "building owner Qatar family site:linkedin.com/in",
-  "compound owner Abu Dhabi holding site:linkedin.com/in",
-  "property holding director Qatar site:linkedin.com/in",
-  "residential building owner Bahrain site:linkedin.com/in",
-  // Press — building scale signals
-  "site:arabianbusiness.com tower units residential owner 2026",
-  "site:gulfbusiness.com residential building owner family 2026",
-  "site:thenationalnews.com residential compound owner Dubai 2026",
-  "site:zawya.com tower owner holding company UAE 2026",
-  "site:propertieu.com residential building owner 2026",
-  "site:businesstimes.com.sg residential tower owner Singapore 2026"
+  "rental income portfolio Dubai site:linkedin.com/in",
+  "residential rental owner JVC Dubai site:linkedin.com/in",
+  "rental units owner Al Barsha site:linkedin.com/in",
+  "rental property owner JLT Dubai site:linkedin.com/in",
+  "vacation rental owner Dubai site:linkedin.com/in",
+  "rental income director UAE site:linkedin.com/in",
+  "rental assets owner Abu Dhabi site:linkedin.com/in",
+  "rental business founder Dubai site:linkedin.com/in"
 ];
 
 // ── NEWS QUERY POOL ──────────────────────────────────────────
 const NEWS_QUERY_POOL = [
-  "residential tower owner Dubai family holding 2026",
-  "building owner UAE compound 100 units 2026",
-  "property holding company UAE residential tower 2026",
-  "family owned residential building Dubai 2026",
-  "residential compound owner Abu Dhabi 2026",
-  "private building owner Saudi Arabia residential 2026",
-  "tower owner operator UAE 2026",
-  "residential block owner London family 2026",
-  "building owner Singapore residential 2026",
-  "labour accommodation owner UAE 2026"
+  "rental portfolio owner Dubai expansion 2026",
+  "car rental fleet owner UAE growth 2026",
+  "property rental investor Dubai 2026",
+  "rental business founder UAE 2026",
+  "short term rental portfolio Dubai 2026",
+  "equipment rental company owner UAE 2026",
+  "rental fleet expansion Dubai 2026",
+  "property rental owner London 2026",
+  "rental portfolio growth Singapore 2026",
+  "holiday rental owner Dubai 2026"
 ];
 
 // ============================================================
@@ -1123,35 +1121,42 @@ CANDIDATE BASELINE (confirmed by Bot 1 from LinkedIn — treat as verified):
 Name: ${name} | Title: ${title} | Company: ${company} | Location: ${location}
 
 SCORING — apply in this order:
-SCORE CRITERIA:
-We target owners of large residential or mixed-use buildings.
-The operational pain is managing 100-1000+ units without proper
-infrastructure — tenancy data, service charges, maintenance,
-occupancy tracking all fragmented across manual systems.
+SCORE CRITERIA — RENTAL ASSET OWNERS:
+
+We target anyone who owns or manages 15+ rentable assets
+of any type — apartments, cars, offices, retail units,
+equipment, labour accommodation, or mixed.
+
+The operational pain: 15-20+ rental assets means 15-20+
+contracts, renewal dates, payment records, maintenance
+schedules, and availability windows running across
+disconnected systems. We consolidate everything into
+one private dashboard.
 
 Score HIGH when ALL of these are true:
-- Individual, family, or small private group owns or operates
-  a building or compound with 100+ residential or mixed units
-- No sophisticated property management platform visible
-  (no mention of Yardi, MRI, SAP, Oracle, or dedicated tech team)
-- Owner or director is personally involved in operations
-- Primary markets: UAE, Saudi, Kuwait, Bahrain, UK, Singapore
+- Owns or manages 15+ rentable assets (any type)
+- "Rent" or "rental" confirmed in profile, company name,
+  or public description
+- Private owner, founder, or director — not an employee
+  of a large institutional rental company
+- No sophisticated rental management platform visible
+  (no Yardi, MRI, or dedicated fleet management software)
 
 Score MEDIUM when:
-- Right profile but unit count unclear or unconfirmed
-- OR right size but only one data source available
-- OR signals of large building but ownership structure unclear
+- Right rental profile but asset count unclear or below 15
+- OR rental keyword confirmed but scale ambiguous
+- OR right scale but platform status unknown
 
 Score LOW when:
-- Insufficient public information to confirm unit scale
-- Small portfolio under 50 units confirmed
-- Pure land owner with no operational asset
+- Insufficient information to confirm rental activity
+- Single asset confirmed
+- Pure investor with no operational rental activity
 
-Flag as DISCARD when there is POSITIVE EVIDENCE of:
-- Broker, agent, or consultant — not an owner
-- Large institutional developer with IT team
-- Existing sophisticated property management platform confirmed
-- Company with 50+ employees
+Flag as DISCARD when POSITIVE EVIDENCE of:
+- Employee at large institutional rental company
+  (Hertz, Avis, Budget, Emaar, Hamptons, Savills etc.)
+- Broker or agent — not an owner
+- Existing sophisticated rental management platform confirmed
 
 CRITICAL RULE: Do NOT score LOW simply because no external article or content was found. LinkedIn-sourced candidates often have no press coverage — that is expected. If the candidate fits the building owner profile from their own profile, score at least MEDIUM.
 
@@ -1198,7 +1203,7 @@ function bot3_deepResearch() {
   let processed = 0, success = 0, failures = 0;
   const keysUsed = new Set();
 
-  const targetScores = ["HIGH", "MEDIUM"];
+  const targetScores = ["HIGH"];
 
   for (let i = 1; i < data.length; i++) {
     if (Date.now() - START > 270000) break;
@@ -1207,83 +1212,46 @@ function bot3_deepResearch() {
     const resOk     = row[PIPE.RESEARCH_OK - 1];
     const deep      = row[PIPE.DEEP        - 1];
     if (!targetScores.includes(score) || resOk !== "OK" || deep) continue;
-    if (processed >= 3) break;
+    if (processed >= 5) break;
     processed++;
 
     const name      = row[PIPE.NAME       - 1];
     const company   = row[PIPE.COMPANY    - 1];
-    const market    = row[PIPE.MARKET     - 1];
-    const sourceTag = row[PIPE.SOURCE_TAG - 1] || "";
-    let   linkedin  = row[PIPE.LINKEDIN   - 1];
 
     try {
-      if (!linkedin) {
-        for (const r of serpSearch('"' + name + '" "' + company + '" site:linkedin.com/in', "web")) {
-          if (r.link && r.link.includes("linkedin.com/in/")) {
-            linkedin = r.link;
-            sheet.getRange(i+1, PIPE.LINKEDIN).setValue(linkedin);
-            break;
-          }
-        }
-      }
-
-      // Multi-source deep research — 2 SERP calls per row (news + portfolio)
-      const existingResearch = row[PIPE.RESEARCH - 1] || "";
-      const newsResults      = serpSearch('"' + name + '" "' + company + '"', "news");
-      const portfolioResults = serpSearch('"' + company + '" portfolio properties assets', "web");
-
-      // Fetch article content — up to 3 sources, fallback to snippet
-      const sources = [];
-      for (const r of newsResults.slice(0, 3)) {
-        if (sources.length >= 2) break;
-        try {
-          const text = UrlFetchApp.fetch(r.link, { muteHttpExceptions: true })
-            .getContentText().replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").substring(0, 2000);
-          sources.push(text.length > 200 ? text : (r.snippet || ""));
-        } catch(e) { if (r.snippet) sources.push(r.snippet); }
-        Utilities.sleep(300);
-      }
-      for (const r of portfolioResults.slice(0, 2)) {
-        if (sources.length >= 3 || !r.link || r.link.includes("linkedin.com")) break;
-        try {
-          const text = UrlFetchApp.fetch(r.link, { muteHttpExceptions: true })
-            .getContentText().replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").substring(0, 1500);
-          sources.push(text.length > 200 ? text : (r.snippet || ""));
-        } catch(e) { if (r.snippet) sources.push(r.snippet); }
-        Utilities.sleep(300);
-      }
-
-      const combinedSources  = sources.join("\n\n---\n\n").substring(0, 5500);
-      const hasContent       = combinedSources.length > 80;
+      // One SERP search per row — snippets only, no article fetch
+      const results = serpSearch('"' + name + '" "' + company + '" rental assets', "web");
+      const snippets = results.slice(0, 3)
+        .map(r => r.snippet || r.title || "")
+        .filter(s => s)
+        .join("\n");
 
       let deepContext = "";
-      if (hasContent) {
+      if (snippets.length > 20) {
         try {
-          deepContext = callAI(`You are a research analyst at Phelwick & Co. preparing a fact sheet for an AI email drafter (Bot 4). The drafter writes short, precise cold emails that open with a specific verifiable fact. Your job is to surface that fact.
+          const parsed = callAIJson(`From these search snippets about ${name} at ${company}, extract ONLY:
+1. How many rentable assets do they appear to own or manage?
+   Give a number or range if exact count not found.
+   If unknown write: UNKNOWN
+2. What type of assets are they?
+   (apartments / cars / offices / retail / equipment /
+    labour accommodation / mixed — pick the closest)
+   If unknown write: UNKNOWN
 
-PROSPECT: ${name}, ${row[PIPE.TITLE-1]} at ${company} (${market} market)
-BOT 2 SUMMARY (context only): ${existingResearch}
+Return ONLY raw JSON:
+{"assetCount": "23 apartments" or "40-50 vehicles" or "UNKNOWN", "assetType": "apartments" or "cars" or "mixed" or "UNKNOWN"}
 
-SOURCES:
-${combinedSources || "None fetched."}
-
-Extract only what the sources explicitly state. Do not infer, generalise, or invent. Each line must be grounded in the source text above.
-
-PORTFOLIO SCALE: [exact asset count, AUM, or sq ft — e.g. "42 assets across Dubai and Abu Dhabi" | or "Not stated in sources"]
-NAMED ASSETS OR LOCATIONS: [specific property names, districts, or cities — e.g. "Mohammed Bin Rashid City, Jumeirah Bay Island, DIFC" | or "Not stated in sources"]
-RECENT ACTIVITY: [most recent deal, acquisition, appointment, or expansion — include date if available | or "Not stated in sources"]
-GROWTH SIGNAL: [specific evidence of scaling or complexity — e.g. "Portfolio grew from 12 to 42 assets between 2019 and 2024" | or "Not stated in sources"]
-EMAIL OPENING FACT (Draft A): [one sentence, verbatim-ready for email opener — fact first, plainly stated, no flattery. E.g. "${company}'s portfolio of 42 assets across Mohammed Bin Rashid City and Abu Dhabi — under active management since 2019 — represents a depth of operational complexity few advisory firms are positioned to address." | or "Insufficient data for a specific opener."]
-OPERATIONAL ANGLE (Draft B): [one sentence framing what portfolios at this scale typically demand operationally — general truth, not specific to this person, sets up why Phelwick is relevant. E.g. "Portfolios managing 40+ assets across two markets invariably reach a point where fragmented operational data becomes the constraint on further growth." | or "Insufficient data for an angle."]`, MODEL_DRAFT, 700);
-        } catch(e) { deepContext = "Deep research error: " + e.message; }
+SNIPPETS:
+${snippets}`, MODEL_LARGE, 1000);
+          const count = (parsed.assetCount || "UNKNOWN").toString().trim();
+          const type  = (parsed.assetType  || "UNKNOWN").toString().trim();
+          deepContext = "Asset count: " + count + " | Asset type: " + type;
+        } catch(e) { deepContext = "Asset count: UNKNOWN | Asset type: UNKNOWN"; }
       } else {
-        deepContext = "No public sources found — manual research recommended before drafting.";
+        deepContext = "Asset count: UNKNOWN | Asset type: UNKNOWN";
       }
-      const usefulLines = deepContext.split('\n').filter(function(line) {
-        const val = line.indexOf(':') !== -1 ? line.slice(line.indexOf(':') + 1).trim() : '';
-        return val && val !== 'Not stated in sources' && !val.startsWith('Insufficient');
-      });
-      sheet.getRange(i+1, PIPE.DEEP).setValue(usefulLines.length > 0 ? deepContext : 'No external sources found.');
+
+      sheet.getRange(i+1, PIPE.DEEP).setValue(deepContext);
       success++;
     } catch(e) {
       sheet.getRange(i+1, PIPE.NOTES).setValue("RETRY — BOT3_ERR: " + e.message);
@@ -1555,33 +1523,64 @@ ${WRONG_TONE_EXAMPLE}
 ${RIGHT_TONE_EXAMPLE}
 
 PROSPECT CONTEXT:
-This person owns or operates a large residential or mixed-use
-building — typically 100 to 1000+ units. They are not a
-corporate executive with an IT department. They are a private
-owner, family group director, or holding company MD who manages
-this asset personally with a small team.
+This person owns or manages a rental portfolio — any asset type (apartments, cars, offices, retail units, equipment, or mixed). The asset count is in the DEEP column in this format: "Asset count: [X] | Asset type: [Y]".
 
-The operational reality:
-- Tenancy renewals tracked in Excel or paper
-- Service charge collection managed manually
-- Maintenance requests coming through WhatsApp
-- Occupancy data scattered across property manager files
-- No single view of the entire building's performance
-- No dashboard. No live data. No consolidated intelligence.
+Read the DEEP column first. Build the email around:
+- The specific asset type they manage
+- The specific operational pain that asset type creates at their scale (15-20+ units/vehicles/assets)
 
-What Phelwick provides:
-One private dashboard — built for this building specifically,
-hosted on a private subdomain, updated automatically,
-maintained entirely by us. No IT team required. No software
-to learn. One screen that shows everything.
+The pain is always the same at this scale:
+contracts, renewal dates, payment tracking, maintenance schedules, and availability — all fragmented, never in one place.
 
-The value is not "data architecture."
-The value is: for the first time, they see their entire
-building in one place. Live. Always current.
+We provide one private dashboard — built for their operation, maintained entirely by Phelwick.
 
-Never state the value this explicitly in the email.
-Write from this understanding — let the specific operational
-detail do the work.
+DRAFT A RULES (director@phelwick.pro):
+- Opens with first name only, full stop.
+- Second line: reference their specific asset count and type from the DEEP column. If UNKNOWN, reference "a portfolio of this scale" without inventing a number.
+- Third line: name the specific operational pain for that asset type at that volume.
+  For apartments: "tenancy renewals, payment tracking, maintenance queues across [X] units"
+  For cars: "booking records, maintenance schedules, availability windows across [X] vehicles"
+  For mixed: "contracts, renewal dates, and availability across [X] assets of different types"
+- Fourth line: Phelwick & Co. works with a small number of rental principals on exactly this.
+- Fifth line: If this is a conversation worth having, we are easy to reach.
+- Under 110 words. Sign off: Phelwick & Co.
+
+DRAFT B RULES (partnerships@phelwick.pro):
+- Opens with the operational complexity angle — no name.
+- Leads with the pain specific to their asset type and scale.
+- References their portfolio second.
+- Positions Phelwick as providing one private dashboard — built for the operation, maintained by us.
+- Under 130 words. Sign off: Phelwick & Co.
+
+EXAMPLE DRAFT A — apartment rental owner with 23 units:
+"Sara.
+
+Managing 23 rental units across Jumeirah Village Circle and Al Barsha — tenancy renewals, payment tracking, maintenance queues — from disconnected systems quietly becomes the ceiling on what you can add next.
+
+Phelwick & Co. works with a small number of rental principals on exactly this — one private dashboard, built for your portfolio, maintained by us.
+
+If this is a conversation worth having, we are easy to reach.
+
+Phelwick & Co.
+
+Should you prefer not to receive further correspondence,
+do let us know."
+
+EXAMPLE DRAFT A — car rental owner with 40 vehicles:
+"Ahmed.
+
+A 40-vehicle rental fleet generates booking records, maintenance schedules, and availability windows that no spreadsheet was designed to consolidate at this volume.
+
+Phelwick & Co. works with a small number of fleet and rental principals on exactly this — one private dashboard, built for your operation, maintained by us.
+
+If this is a conversation worth having, we are easy to reach.
+
+Phelwick & Co.
+
+Should you prefer not to receive further correspondence,
+do let us know."
+
+All other email rules unchanged — subject line logic, footer, no exclamation points, body is source of truth for subject line, first name only opening for Draft A.
 
 RECIPIENT: ${name}, ${title} at ${company} (${market} market)
 RESEARCH NOTES: ${research}
@@ -1591,44 +1590,9 @@ FOOTER FOR THIS MARKET: ${footer.trim()}`;
       const draftAText = callAIEmail(base + `
 
 TASK — DRAFT A (from director@phelwick.pro):
-DRAFT A RULES:
-- Opens with first name only, full stop.
-- Second line: one specific, real, verifiable fact about their
-  building or portfolio — unit count, building name, location,
-  recent acquisition or development. Must come from Research
-  Notes or Deep Research. Never invented.
-- Third line: name the specific operational chaos that comes
-  with managing that many units manually. Be precise:
-  "900 units of tenancy data across 30 floors with no
-  consolidated view"
-  "service charge cycles, maintenance queues, and occupancy
-  variance that no spreadsheet was built to hold at this scale"
-- Fourth line: Phelwick & Co. works with a small number of
-  building principals on exactly this.
-- Fifth line: If this is a conversation worth having,
-  we are easy to reach.
-- Under 110 words. Sign off: Phelwick & Co.
+Follow the DRAFT A RULES above exactly. Open with the recipient's first name only, full stop.
 
-EXAMPLE DRAFT A:
-"Khalid.
-
-Bin Shabib Mall's 900-unit residential tower generates the kind
-of operational data — tenancy renewals, service charge cycles,
-maintenance requests, occupancy variance floor by floor — that
-no spreadsheet was designed to hold at this scale.
-
-Phelwick & Co. works with a small number of building principals
-on exactly this — one private dashboard, built for your asset,
-maintained by us.
-
-If this is a conversation worth having, we are easy to reach.
-
-Phelwick & Co.
-
-Should you prefer not to receive further correspondence,
-do let us know."
-
-CRITICAL: The fact must come directly from RESEARCH NOTES or DEEP RESEARCH and must be specific and verifiable. If no such fact exists, output only this exact word and nothing else:
+CRITICAL: The fact must come directly from the DEEP column and must be specific and verifiable. If no such fact exists, output only this exact word and nothing else:
 NEEDS_MANUAL_REVIEW
 
 Under 110 words excluding footer. No subject line. No labels. Return plain text only.`);
@@ -1642,34 +1606,7 @@ Under 110 words excluding footer. No subject line. No labels. Return plain text 
       const draftBText = callAIEmail(base + `
 
 TASK — DRAFT B (from partnerships@phelwick.pro):
-DRAFT B RULES:
-- Opens with the operational chaos angle — no name.
-- Names the specific data problem that scale of building creates.
-- References their building or portfolio second.
-- Positions Phelwick as providing one private dashboard —
-  built for this building, maintained by us.
-- Under 130 words. Sign off: Phelwick & Co.
-
-EXAMPLE DRAFT B:
-"Buildings managing 500+ residential units across active
-tenancy cycles eventually reach a point where fragmented
-operational data becomes the constraint on everything —
-renewals slip, service charges lag, maintenance queues
-build without visibility.
-
-Al Barsha Tower's mixed residential and retail portfolio
-sits at exactly this inflection point.
-
-Phelwick & Co. provides one private dashboard — built
-for the asset, updated automatically, maintained entirely
-by us.
-
-We would welcome a brief conversation at your convenience.
-
-Phelwick & Co.
-
-Should you prefer not to receive further correspondence,
-do let us know."
+Follow the DRAFT B RULES above exactly.
 
 CRITICAL: Same verifiable fact requirement as Draft A. If no verifiable fact exists, output only: NEEDS_MANUAL_REVIEW
 
