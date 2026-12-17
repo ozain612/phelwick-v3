@@ -1,9 +1,9 @@
-﻿// ============================================================
-// PHELWICK & CO. — INTELLIGENCE PIPELINE v5
+ï»¿// ============================================================
+// PHELWICK & CO. â€” INTELLIGENCE PIPELINE v5
 // Fresh project. bootstrapProject() creates sheet + triggers.
 // ============================================================
 
-// ── SHEET NAMES ─────────────────────────────────────────────
+// â”€â”€ SHEET NAMES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 const SS = () => {
   try {
     const active = SpreadsheetApp.getActiveSpreadsheet();
@@ -21,24 +21,26 @@ const S_CONF  = "CONFIRMED";
 const S_ARCH  = "ARCHIVE";
 const S_LOGS  = "LOGS";
 const S_BLACK = "BLACKLIST";
+const S_TOKENS = "TOKENS";
 
-// ── COLUMN MAPS ─────────────────────────────────────────────
+// â”€â”€ COLUMN MAPS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 const CAND = { ROW_ID:1, NAME:2, TITLE:3, COMPANY:4, LOCATION:5, LINKEDIN:6, SOURCE_URL:7, SOURCE_TYPE:8, DECISION:9 };
 const PIPE = { ROW_ID:1, NAME:2, TITLE:3, COMPANY:4, LOCATION:5, SOURCE_URL:6, LINKEDIN:7, EMAIL:8, EMAIL_CONF:9, PORTFOLIO:10, RESEARCH:11, SCORE:12, RATIONALE:13, RESEARCH_OK:14, DEEP:15, EMAIL_DUP:16, DRAFT_A:17, DRAFT_B:18, APPROVAL:19, SEND_FROM:20, SEND_STATUS:21, REPLY:22, REPLY_CLASS:23, FOLLOWUP_COUNT:24, FOLLOWUP_DRAFT:25, CLIENT_STATUS:26, MARKET:27, SOURCE_TAG:28, NOTES:29, SUBJECT_A:30, SUBJECT_B:31 };
 const CONF = { ROW_ID:1, NAME:2, TITLE:3, COMPANY:4, LOCATION:5, EMAIL:6, MARKET:7, DATE_CONF:8, CARD_ORD:9, CARD_VENDOR:10, CARD_TRACK:11, CERT_ORD:12, CERT_VENDOR:13, DELIVERY:14, NOTES:15 };
 const LOG  = { TS:1, BOT:2, PROCESSED:3, SUCCESS:4, FAILURES:5, KEYS:6, EXEC_TIME:7, NOTES:8 };
+const TOK  = { TOKEN:1, CLIENT_ROW_ID:2, CLIENT_NAME:3, NDA_DATE:4, CREATED_AT:5, EXPIRES_AT:6, USED:7 };
 
-// ── AI MODEL ────────────────────────────────────────────────
+// â”€â”€ AI MODEL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 const MODEL_LARGE = "nvidia/nemotron-3-ultra-550b-a55b:free";
 const MODEL_JSON  = "mistralai/mistral-7b-instruct:free";
 const MODEL_DRAFT = "nvidia/nemotron-3-ultra-550b-a55b:free";
 
-// ── MARKET TIMEZONES ────────────────────────────────────────
+// â”€â”€ MARKET TIMEZONES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 const MARKET_TZ = { UAE:"Asia/Dubai", UK:"Europe/London", SG:"Asia/Singapore", US:"America/New_York", EU:"Europe/Berlin", SAUDI:"Asia/Riyadh", GULF:"Asia/Dubai" };
 
-// ── QUERY ROTATION POOLS ──
+// â”€â”€ QUERY ROTATION POOLS â”€â”€
 const QUERY_POOL = [
-  // UAE — rental portfolio owners
+  // UAE â€” rental portfolio owners
   "rental portfolio owner Dubai site:linkedin.com/in",
   "property rental director Dubai site:linkedin.com/in",
   "car rental owner fleet Dubai site:linkedin.com/in",
@@ -96,7 +98,7 @@ const QUERY_POOL = [
   "rental business founder Dubai site:linkedin.com/in"
 ];
 
-// ── NEWS QUERY POOL ──────────────────────────────────────────
+// â”€â”€ NEWS QUERY POOL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 const NEWS_QUERY_POOL = [
   "rental portfolio owner Dubai expansion 2026",
   "car rental fleet owner UAE growth 2026",
@@ -111,7 +113,7 @@ const NEWS_QUERY_POOL = [
 ];
 
 // ============================================================
-// BOOTSTRAP — creates spreadsheet, sheets, headers, triggers
+// BOOTSTRAP â€” creates spreadsheet, sheets, headers, triggers
 // Run this ONCE after clasp login --creds creds.json
 // ============================================================
 function bootstrapProject() {
@@ -169,11 +171,11 @@ function bootstrapProject() {
 function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu("Phelwick")
-    .addItem("Bot 1 — Find Candidates",      "bot1_findCandidates")
-    .addItem("Bot 2 — Enrich & Score",        "bot2_enrichAndScore")
-    .addItem("Bot 3 — Deep Research + Email", "bot3_deepResearch")
-    .addItem("Bot 4 — Draft Emails",          "bot4_draftEmails")
-    .addItem("Bot 5 — Monitor Replies",       "bot5_monitorReplies")
+    .addItem("Bot 1 â€” Find Candidates",      "bot1_findCandidates")
+    .addItem("Bot 2 â€” Enrich & Score",        "bot2_enrichAndScore")
+    .addItem("Bot 3 â€” Deep Research + Email", "bot3_deepResearch")
+    .addItem("Bot 4 â€” Draft Emails",          "bot4_draftEmails")
+    .addItem("Bot 5 â€” Monitor Replies",       "bot5_monitorReplies")
     .addSeparator()
     .addItem("Promote KEEP to PIPELINE",      "promoteKeepers")
     .addItem("Run Quarterly Archive",         "quarterlyArchive")
@@ -277,7 +279,7 @@ function getOptimalSendTime(market) {
     if (isWeekend || localHour >= 16) return "Queue: next business day 09:00 " + market + " (" + tz + ")";
     if (localHour < 9)                return "Queue: today 09:00 " + market + " (" + tz + ")";
     return "Queue: now (business hours) " + market + " (" + tz + ")";
-  } catch(e) { return "Queue: check timezone — " + tz; }
+  } catch(e) { return "Queue: check timezone â€” " + tz; }
 }
 
 function callAI(prompt, model, maxTokens, systemMsg) {
@@ -361,29 +363,29 @@ function callAIEmail(prompt) {
 }
 
 function generateSubject(bodyText) {
-  const prompt = `Apply these subject line rules to the email body. Return ONLY {"subject":"..."} — nothing else.
+  const prompt = `Apply these subject line rules to the email body. Return ONLY {"subject":"..."} â€” nothing else.
 
-RULE 1 — A specific named place tied to a deal, acquisition, dollar amount, or asset count:
-  QUALIFIES: "$126M into Tokyo residential" → {"subject":"Tokyo — a note"}
-             "expansion into Dubai South" → {"subject":"Dubai South — a note"}
-             "42 assets across Mohammed Bin Rashid City" → {"subject":"Mohammed Bin Rashid City — a note"}
-             "move into Canary Wharf" → {"subject":"Canary Wharf — a note"}
+RULE 1 â€” A specific named place tied to a deal, acquisition, dollar amount, or asset count:
+  QUALIFIES: "$126M into Tokyo residential" â†’ {"subject":"Tokyo â€” a note"}
+             "expansion into Dubai South" â†’ {"subject":"Dubai South â€” a note"}
+             "42 assets across Mohammed Bin Rashid City" â†’ {"subject":"Mohammed Bin Rashid City â€” a note"}
+             "move into Canary Wharf" â†’ {"subject":"Canary Wharf â€” a note"}
   DOES NOT QUALIFY: "the Dubai market" / "London operations" / "UAE exposure" (general references)
   Strip possessives and qualifiers from the place name. Never abbreviate.
   If two places qualify, use the more specific one (district beats city).
 
-  CRITICAL — Company names ≠ place names. If the body mentions a location that is also part of a company name, extract ONLY the place name by stripping the company-specific suffix:
-    "DIFC Properties" → "DIFC"
-    "Canary Wharf Group" → "Canary Wharf"
-    "Dubai South Development" → "Dubai South"
-    "Tokyo Residential Holdings" → "Tokyo"
+  CRITICAL â€” Company names â‰  place names. If the body mentions a location that is also part of a company name, extract ONLY the place name by stripping the company-specific suffix:
+    "DIFC Properties" â†’ "DIFC"
+    "Canary Wharf Group" â†’ "Canary Wharf"
+    "Dubai South Development" â†’ "Dubai South"
+    "Tokyo Residential Holdings" â†’ "Tokyo"
   The subject line must never contain a company name. Locations only.
 
-RULE 2 — No qualifying place, but email angle is operational complexity:
-  → {"subject":"A note on operations"}
+RULE 2 â€” No qualifying place, but email angle is operational complexity:
+  â†’ {"subject":"A note on operations"}
 
-RULE 3 — Everything else:
-  → {"subject":"A note"}
+RULE 3 â€” Everything else:
+  â†’ {"subject":"A note"}
 
 EMAIL BODY:
 ${bodyText}`;
@@ -395,7 +397,7 @@ ${bodyText}`;
   }
 }
 
-const JSON_SYSTEM = "You are a JSON API. Output ONLY valid JSON — no explanation, no preamble, no markdown.";
+const JSON_SYSTEM = "You are a JSON API. Output ONLY valid JSON â€” no explanation, no preamble, no markdown.";
 
 function _extractJson(raw) {
   // Strip <think>...</think> reasoning blocks (DeepSeek, Nemotron, etc.)
@@ -421,7 +423,7 @@ function callAIJson(prompt, model, maxTokens) {
   const raw1 = callAI(prompt, model || MODEL_LARGE, tokens, JSON_SYSTEM);
   const r1   = _extractJson(raw1);
   if (r1) return r1;
-  // Retry with Mistral — no reasoning trace, reliable JSON output
+  // Retry with Mistral â€” no reasoning trace, reliable JSON output
   const raw2 = callAI(prompt, MODEL_JSON, tokens, JSON_SYSTEM);
   const r2   = _extractJson(raw2);
   if (r2) return r2;
@@ -445,7 +447,7 @@ function serpSearch(query, type) {
 }
 
 // ============================================================
-// BOT 1 — FIND CANDIDATES
+// BOT 1 â€” FIND CANDIDATES
 // ============================================================
 function bot1_findCandidates() {
   const START  = Date.now();
@@ -642,7 +644,7 @@ function fetchSingaporeEU() {
 }
 
 // ============================================================
-// TEST HELPER — marks all pending CANDIDATES as KEEP
+// TEST HELPER â€” marks all pending CANDIDATES as KEEP
 // ============================================================
 function markAllKeep() {
   const sheet = SHEET(S_CAND);
@@ -658,14 +660,14 @@ function markAllKeep() {
   console.log("Marked " + count + " candidate(s) as KEEP.");
 }
 
-// TEST HELPER — enables TEST_MODE so Bot 3 processes HIGH + MEDIUM
+// TEST HELPER â€” enables TEST_MODE so Bot 3 processes HIGH + MEDIUM
 // ============================================================
 function enableTestMode() {
   PropertiesService.getScriptProperties().setProperty("TEST_MODE", "true");
   console.log("TEST_MODE enabled.");
 }
 
-// TEST HELPER — sets APPROVAL = "OK" on all rows that have a draft
+// TEST HELPER â€” sets APPROVAL = "OK" on all rows that have a draft
 // ============================================================
 function approveAllDrafts() {
   const sheet = SHEET(S_PIPE);
@@ -681,7 +683,7 @@ function approveAllDrafts() {
   console.log("Set APPROVAL=OK on " + count + " row(s).");
 }
 
-// TEST HELPER — forces all PIPELINE rows to HIGH + RESEARCH_OK
+// TEST HELPER â€” forces all PIPELINE rows to HIGH + RESEARCH_OK
 // ============================================================
 function setAllHigh() {
   const sheet = SHEET(S_PIPE);
@@ -700,7 +702,7 @@ function setAllHigh() {
   console.log("Forced HIGH score + RESEARCH_OK on " + count + " row(s).");
 }
 
-// TEST HELPER — clears injected email so Bot 3 can find the real one
+// TEST HELPER â€” clears injected email so Bot 3 can find the real one
 // ============================================================
 function clearInjectedEmail() {
   const sheet = SHEET(S_PIPE);
@@ -719,10 +721,10 @@ function clearInjectedEmail() {
     count++;
     console.log("Cleared email for: " + name + " (was: " + email + ")");
   }
-  console.log("Cleared " + count + " row(s) — ready for Bot 3 real email search.");
+  console.log("Cleared " + count + " row(s) â€” ready for Bot 3 real email search.");
 }
 
-// TEST HELPER — injects a test email address on rows missing one
+// TEST HELPER â€” injects a test email address on rows missing one
 // ============================================================
 function injectTestEmail(testAddress) {
   const addr = testAddress || PropertiesService.getScriptProperties().getProperty("TEST_EMAIL") || "ozain612@gmail.com";
@@ -739,39 +741,39 @@ function injectTestEmail(testAddress) {
   console.log("Injected test email (" + addr + ") on " + count + " row(s).");
 }
 
-// TEST HELPER — inject fake rows to exercise every UI view
+// TEST HELPER â€” inject fake rows to exercise every UI view
 // ============================================================
 function injectTestRows() {
   const sheet = SHEET(S_PIPE);
 
-  const FAKE_DEEP = "PORTFOLIO SCALE: 42 assets under active management across Dubai and Abu Dhabi.\nNAMED ASSETS OR LOCATIONS: Mohammed Bin Rashid City, Business Bay, Downtown Dubai.\nRECENT ACTIVITY: Acquired three Grade-A office blocks in DIFC, Q1 2025.\nGROWTH SIGNAL: Portfolio grew from 18 assets in 2020 to 42 in 2024 — consistent 15% YoY expansion.\nEMAIL OPENING FACT (Draft A): Al Faris Group's portfolio of 42 assets across Mohammed Bin Rashid City and Business Bay — expanded from 18 in 2020 — represents a depth of operational complexity few advisory firms are positioned to address.\nOPERATIONAL ANGLE (Draft B): Portfolios managing 40+ assets across two major UAE markets invariably reach a point where fragmented operational data becomes the constraint on further growth.";
+  const FAKE_DEEP = "PORTFOLIO SCALE: 42 assets under active management across Dubai and Abu Dhabi.\nNAMED ASSETS OR LOCATIONS: Mohammed Bin Rashid City, Business Bay, Downtown Dubai.\nRECENT ACTIVITY: Acquired three Grade-A office blocks in DIFC, Q1 2025.\nGROWTH SIGNAL: Portfolio grew from 18 assets in 2020 to 42 in 2024 â€” consistent 15% YoY expansion.\nEMAIL OPENING FACT (Draft A): Al Faris Group's portfolio of 42 assets across Mohammed Bin Rashid City and Business Bay â€” expanded from 18 in 2020 â€” represents a depth of operational complexity few advisory firms are positioned to address.\nOPERATIONAL ANGLE (Draft B): Portfolios managing 40+ assets across two major UAE markets invariably reach a point where fragmented operational data becomes the constraint on further growth.";
 
-  const FAKE_DRAFT_A = "Al Faris Group's portfolio of 42 assets across Mohammed Bin Rashid City and Business Bay — expanded steadily from 18 since 2020 — represents a depth of operational complexity that quietly outpaces most advisory arrangements.\n\nAt this scale, consolidated visibility across assets becomes the infrastructure problem that precedes everything else.\n\nPhelwick & Co. works with a select group of principals on exactly this. If a brief conversation is of interest, we are available.\n\nPhelwick & Co.\ndirector@phelwick.pro\n\nShould you prefer not to receive further correspondence, do let us know.";
+  const FAKE_DRAFT_A = "Al Faris Group's portfolio of 42 assets across Mohammed Bin Rashid City and Business Bay â€” expanded steadily from 18 since 2020 â€” represents a depth of operational complexity that quietly outpaces most advisory arrangements.\n\nAt this scale, consolidated visibility across assets becomes the infrastructure problem that precedes everything else.\n\nPhelwick & Co. works with a select group of principals on exactly this. If a brief conversation is of interest, we are available.\n\nPhelwick & Co.\ndirector@phelwick.pro\n\nShould you prefer not to receive further correspondence, do let us know.";
 
   const FAKE_DRAFT_B = "Portfolios managing 40+ assets across two major UAE markets invariably reach a point where fragmented operational data becomes the constraint on further growth.\n\nAl Faris Group's expansion since 2020 into Mohammed Bin Rashid City and Business Bay reflects the kind of scaling complexity Phelwick & Co. was built to address.\n\nWe would welcome a brief introductory conversation at your convenience.\n\nPhelwick & Co.\npartnerships@phelwick.pro\n\nShould you prefer not to receive further correspondence, do let us know.";
 
   const rows = [
-    // 1 — staged at Research review (scored HIGH, no RESEARCH_OK yet)
-    ["TEST-01","Khalid Al Mansoori","Managing Director","Al Faris Group","Dubai, UAE","https://example.com","https://linkedin.com/in/test-khalid","","","42 assets, UAE","Khalid Al Mansoori is the MD of Al Faris Group, a Dubai-based real estate firm managing 42 assets across MBR City and Business Bay. The group has expanded steadily since 2020 with three DIFC acquisitions in Q1 2025.","HIGH","42 assets across MBR City and DIFC — Q1 2025 acquisition confirmed.","","","","","","","",""],
-    // 2 — staged at Research review (scored MEDIUM, no RESEARCH_OK yet)
-    ["TEST-02","Sophie Chambers","Head of Real Estate","Chambers Capital","London, UK","https://example.com","https://linkedin.com/in/test-sophie","","","£220m AUM, London","Sophie Chambers leads real estate at Chambers Capital, a London-based fund with £220m AUM focused on Central London offices and mixed-use developments.","MEDIUM","£220m AUM, Central London focus confirmed.","","","","","","","",""],
-    // 3 — staged at Email Entry (HIGH, RESEARCH_OK, no email found)
-    ["TEST-03","Wei Zhang","Principal","Xinhu Zhongbao","Singapore, SG","https://example.com","https://linkedin.com/in/test-wei","","","S$500m AUM, Singapore",FAKE_DEEP.substring(0,200),"HIGH","S$500m AUM across Singapore and Hong Kong office portfolios.","OK",FAKE_DEEP,"EMAIL NOT FOUND — LINKEDIN SOURCE ONLY","","","","",""],
-    // 4 — staged at Drafts (HIGH, researched, email found, drafts ready, no approval yet)
+    // 1 â€” staged at Research review (scored HIGH, no RESEARCH_OK yet)
+    ["TEST-01","Khalid Al Mansoori","Managing Director","Al Faris Group","Dubai, UAE","https://example.com","https://linkedin.com/in/test-khalid","","","42 assets, UAE","Khalid Al Mansoori is the MD of Al Faris Group, a Dubai-based real estate firm managing 42 assets across MBR City and Business Bay. The group has expanded steadily since 2020 with three DIFC acquisitions in Q1 2025.","HIGH","42 assets across MBR City and DIFC â€” Q1 2025 acquisition confirmed.","","","","","","","",""],
+    // 2 â€” staged at Research review (scored MEDIUM, no RESEARCH_OK yet)
+    ["TEST-02","Sophie Chambers","Head of Real Estate","Chambers Capital","London, UK","https://example.com","https://linkedin.com/in/test-sophie","","","Â£220m AUM, London","Sophie Chambers leads real estate at Chambers Capital, a London-based fund with Â£220m AUM focused on Central London offices and mixed-use developments.","MEDIUM","Â£220m AUM, Central London focus confirmed.","","","","","","","",""],
+    // 3 â€” staged at Email Entry (HIGH, RESEARCH_OK, no email found)
+    ["TEST-03","Wei Zhang","Principal","Xinhu Zhongbao","Singapore, SG","https://example.com","https://linkedin.com/in/test-wei","","","S$500m AUM, Singapore",FAKE_DEEP.substring(0,200),"HIGH","S$500m AUM across Singapore and Hong Kong office portfolios.","OK",FAKE_DEEP,"EMAIL NOT FOUND â€” LINKEDIN SOURCE ONLY","","","","",""],
+    // 4 â€” staged at Drafts (HIGH, researched, email found, drafts ready, no approval yet)
     ["TEST-04","Marcus Elliot","Chief Investment Officer","Elliot Property Group","Dubai, UAE","https://example.com","https://linkedin.com/in/test-marcus","marcus.elliot@elliotegroup.ae","0.91","38 assets, UAE",FAKE_DEEP.substring(0,200),"HIGH","38 assets across JBR and Palm Jumeirah, confirmed in 2024 annual report.","OK",FAKE_DEEP,"",FAKE_DRAFT_A,FAKE_DRAFT_B,"","",""],
-    // 5 — staged at Drafts (MEDIUM, draft ready)
+    // 5 â€” staged at Drafts (MEDIUM, draft ready)
     ["TEST-05","Priya Nair","Portfolio Manager","Nair Capital","Dubai, UAE","https://example.com","https://linkedin.com/in/test-priya","priya.nair@naircapital.com","0.78","18 assets, UAE","Priya Nair manages 18 residential and commercial assets for Nair Capital across Dubai Marina and JBR.","MEDIUM","18 assets, Dubai Marina and JBR confirmed.","OK","Deep research data for Priya Nair.","",FAKE_DRAFT_A,FAKE_DRAFT_B,"","",""],
-    // 6 — approval picked (Draft A selected, not yet sent)
-    ["TEST-06","Thomas Hargreave","Managing Partner","Hargreave Real Estate","London, UK","https://example.com","https://linkedin.com/in/test-thomas","t.hargreave@hargreave.co.uk","0.95","£180m AUM, London","Thomas Hargreave is Managing Partner at Hargreave Real Estate, a London-based principal firm managing £180m across Central London and Canary Wharf.","HIGH","£180m AUM across Central London and Canary Wharf.","OK","Deep research for Thomas.","",FAKE_DRAFT_A,FAKE_DRAFT_B,"A","director@phelwick.pro",""],
-    // 7 — already sent
-    ["TEST-07","Amira Al Rashid","Chief Executive Officer","Rashid Properties","Abu Dhabi, UAE","https://example.com","https://linkedin.com/in/test-amira","amira@rashidproperties.ae","0.97","55 assets, UAE","Amira Al Rashid is CEO of Rashid Properties, Abu Dhabi's third-largest private real estate operator with 55 assets across Yas Island and Al Reem.","HIGH","55 assets, Yas Island and Al Reem — largest Abu Dhabi private operator by asset count.","OK","Deep research for Amira.","",FAKE_DRAFT_A,FAKE_DRAFT_B,"A","director@phelwick.pro","SENT"]
+    // 6 â€” approval picked (Draft A selected, not yet sent)
+    ["TEST-06","Thomas Hargreave","Managing Partner","Hargreave Real Estate","London, UK","https://example.com","https://linkedin.com/in/test-thomas","t.hargreave@hargreave.co.uk","0.95","Â£180m AUM, London","Thomas Hargreave is Managing Partner at Hargreave Real Estate, a London-based principal firm managing Â£180m across Central London and Canary Wharf.","HIGH","Â£180m AUM across Central London and Canary Wharf.","OK","Deep research for Thomas.","",FAKE_DRAFT_A,FAKE_DRAFT_B,"A","director@phelwick.pro",""],
+    // 7 â€” already sent
+    ["TEST-07","Amira Al Rashid","Chief Executive Officer","Rashid Properties","Abu Dhabi, UAE","https://example.com","https://linkedin.com/in/test-amira","amira@rashidproperties.ae","0.97","55 assets, UAE","Amira Al Rashid is CEO of Rashid Properties, Abu Dhabi's third-largest private real estate operator with 55 assets across Yas Island and Al Reem.","HIGH","55 assets, Yas Island and Al Reem â€” largest Abu Dhabi private operator by asset count.","OK","Deep research for Amira.","",FAKE_DRAFT_A,FAKE_DRAFT_B,"A","director@phelwick.pro","SENT"]
   ];
 
   rows.forEach(function(r) { sheet.appendRow(r); });
   return { injected: rows.length };
 }
 
-// TEST HELPER — inject fake candidates to exercise Candidates view
+// TEST HELPER â€” inject fake candidates to exercise Candidates view
 // ============================================================
 function injectTestCandidates() {
   const sheet = SHEET(S_CAND);
@@ -787,7 +789,7 @@ function injectTestCandidates() {
   return { injected: rows.length };
 }
 
-// TEST HELPER — remove all TEST-XX and TC-XX rows from both sheets
+// TEST HELPER â€” remove all TEST-XX and TC-XX rows from both sheets
 // ============================================================
 function removeTestRows() {
   const pipeSheet = SHEET(S_PIPE);
@@ -811,7 +813,7 @@ function removeTestRows() {
   return { removed: removed };
 }
 
-// TEST HELPER — force LOW score on all still-unscored rows (when AI keeps failing)
+// TEST HELPER â€” force LOW score on all still-unscored rows (when AI keeps failing)
 // ============================================================
 function forceScoreUnscored() {
   const sheet = SHEET(S_PIPE);
@@ -823,13 +825,13 @@ function forceScoreUnscored() {
     if (!name || score) continue;
     sheet.getRange(i + 1, PIPE.SCORE    ).setValue("LOW");
     sheet.getRange(i + 1, PIPE.RESEARCH ).setValue("Insufficient public data to score. Manual review needed.");
-    sheet.getRange(i + 1, PIPE.RATIONALE).setValue("Forced LOW — AI scoring timed out.");
+    sheet.getRange(i + 1, PIPE.RATIONALE).setValue("Forced LOW â€” AI scoring timed out.");
     count++;
   }
   return { forced: count };
 }
 
-// TEST HELPER — sets RESEARCH_OK = "OK" on all scored PIPELINE rows
+// TEST HELPER â€” sets RESEARCH_OK = "OK" on all scored PIPELINE rows
 // ============================================================
 function approveAllScored() {
   const sheet = SHEET(S_PIPE);
@@ -846,7 +848,7 @@ function approveAllScored() {
   console.log("Approved " + count + " scored row(s) for deep research.");
 }
 
-// TEST HELPER — checks if AI returns valid JSON
+// TEST HELPER â€” checks if AI returns valid JSON
 // ============================================================
 function testAIJson() {
   try {
@@ -855,7 +857,7 @@ function testAIJson() {
   } catch(e) { return { error: e.message }; }
 }
 
-// TEST HELPER — debug why cleanCompanyFields finds 0 rows
+// TEST HELPER â€” debug why cleanCompanyFields finds 0 rows
 // ============================================================
 function debugCleanCompany() {
   const sheet = SHEET(S_PIPE);
@@ -867,14 +869,14 @@ function debugCleanCompany() {
     const score   = (data[i][PIPE.SCORE   - 1] || "").toString().trim();
     if (!name) continue;
     const firstChar = company.charCodeAt(0);
-    const hasDot = company.includes("·") || company.includes("•") || company.includes("·");
+    const hasDot = company.includes("Â·") || company.includes("â€¢") || company.includes("Â·");
     const likelyGarbage = company.length > 60 || hasDot || /^[a-z'"]/.test(company) || company.trim() === "..." || company.trim() === "";
-    results.push({ row: i+1, name: name.substring(0,20), company: company.substring(0,40), score: score||'—', firstCharCode: firstChar, hasDot: hasDot, likelyGarbage: likelyGarbage });
+    results.push({ row: i+1, name: name.substring(0,20), company: company.substring(0,40), score: score||'â€”', firstCharCode: firstChar, hasDot: hasDot, likelyGarbage: likelyGarbage });
   }
   return results;
 }
 
-// TEST HELPER — AI-cleans company field for rows with garbage data
+// TEST HELPER â€” AI-cleans company field for rows with garbage data
 // ============================================================
 function cleanCompanyFields() {
   const sheet  = SHEET(S_PIPE);
@@ -886,7 +888,7 @@ function cleanCompanyFields() {
     const company = (data[i][PIPE.COMPANY - 1] || "").toString().trim();
     const score   = (data[i][PIPE.SCORE   - 1] || "").toString().trim();
     if (!name || score) continue;
-    const hasDot = company.includes("·") || company.includes("•") || company.includes("·");
+    const hasDot = company.includes("Â·") || company.includes("â€¢") || company.includes("Â·");
     const likelyGarbage = company.length > 60 || hasDot || /^[a-z'"]/.test(company) || company === "..." || company === "";
     if (!likelyGarbage) continue;
     try {
@@ -907,7 +909,7 @@ Return ONLY: {"company":"Company Name"}`, MODEL_LARGE, 50);
   return { fixed: fixed, errors: errors };
 }
 
-// DIAGNOSTIC — logs pipeline state summary via clasp run
+// DIAGNOSTIC â€” logs pipeline state summary via clasp run
 // ============================================================
 function pipelineStatus() {
   const data = SHEET(S_PIPE).getDataRange().getValues().slice(1);
@@ -917,8 +919,8 @@ function pipelineStatus() {
       row: idx + 2,
       name: r[PIPE.NAME-1],
       company: r[PIPE.COMPANY-1],
-      score: r[PIPE.SCORE-1] || '—',
-      resOk: r[PIPE.RESEARCH_OK-1] || '—',
+      score: r[PIPE.SCORE-1] || 'â€”',
+      resOk: r[PIPE.RESEARCH_OK-1] || 'â€”',
       email: r[PIPE.EMAIL-1] ? 'YES' : 'NO',
       deep: r[PIPE.DEEP-1] ? 'YES' : 'NO',
       draftA: r[PIPE.DRAFT_A-1] ? 'YES' : 'NO',
@@ -929,7 +931,7 @@ function pipelineStatus() {
 }
 
 // ============================================================
-// SEND APPROVED — sends DRAFT_A for rows where APPROVAL = "OK"
+// SEND APPROVED â€” sends DRAFT_A for rows where APPROVAL = "OK"
 // In TEST_MODE: sends to TEST_EMAIL instead of prospect email
 // Uses SEND_FROM column (defaults to director@phelwick.pro)
 // ============================================================
@@ -962,7 +964,7 @@ function sendApproved() {
     const subjectB   = (row[PIPE.SUBJECT_B - 1] || "").toString().trim();
     const subjectLine = (approval === "B" && subjectB) ? subjectB : (subjectA || "Phelwick & Co.");
     const recipient  = (testMode && testAddr) ? testAddr : email;
-    const subject    = testMode ? "[TEST] " + subjectLine + " — " + name : subjectLine;
+    const subject    = testMode ? "[TEST] " + subjectLine + " â€” " + name : subjectLine;
 
     try {
       GmailApp.sendEmail(recipient, subject, body, { from: sendFrom, name: "Phelwick & Co." });
@@ -970,7 +972,7 @@ function sendApproved() {
       sheet.getRange(i + 1, PIPE.SEND_FROM  ).setValue(sendFrom);
       sheet.getRange(i + 1, PIPE.NOTES).setValue(
         "Sent Draft " + approval + " from " + sendFrom +
-        (testMode ? " [TEST→" + recipient + "]" : "") + " " + new Date().toISOString()
+        (testMode ? " [TESTâ†’" + recipient + "]" : "") + " " + new Date().toISOString()
       );
       console.log("Sent Draft " + approval + ": " + name + " | from: " + sendFrom + " | to: " + recipient);
       sent++;
@@ -983,7 +985,7 @@ function sendApproved() {
   console.log("sendApproved done. Sent: " + sent + ", skipped (already sent): " + skipped);
 }
 
-// TEST HELPER — resets SEND_STATUS so rows can be re-sent
+// TEST HELPER â€” resets SEND_STATUS so rows can be re-sent
 // ============================================================
 function resetSentStatus() {
   const sheet = SHEET(S_PIPE);
@@ -1033,7 +1035,7 @@ function promoteKeepers() {
 }
 
 // ============================================================
-// BOT 2 — ENRICH & SCORE
+// BOT 2 â€” ENRICH & SCORE
 // ============================================================
 function bot2_enrichAndScore() {
   const START   = Date.now();
@@ -1058,7 +1060,7 @@ function bot2_enrichAndScore() {
       let articleText = "";
       let snippetOnly = false;
 
-      // Source 1 — original source URL (skip LinkedIn, it blocks fetches)
+      // Source 1 â€” original source URL (skip LinkedIn, it blocks fetches)
       if (sourceUrl && !sourceUrl.includes("linkedin.com")) {
         try {
           const resp = UrlFetchApp.fetch(sourceUrl, { muteHttpExceptions: true });
@@ -1067,7 +1069,7 @@ function bot2_enrichAndScore() {
         } catch(e) { snippetOnly = true; }
       }
 
-      // Source 2 — news search for person + company
+      // Source 2 â€” news search for person + company
       if (!articleText) {
         const newsResults = serpSearch('"' + name + '" "' + company + '"', "news");
         if (newsResults.length > 0) {
@@ -1083,7 +1085,7 @@ function bot2_enrichAndScore() {
         }
       }
 
-      // Source 3 — company portfolio web search
+      // Source 3 â€” company portfolio web search
       if (!articleText || (snippetOnly && articleText.length < 300)) {
         const compSnippets = serpSearch('"' + company + '" portfolio properties assets real estate', "web")
           .slice(0, 3).map(r => r.snippet || "").filter(Boolean).join(" ");
@@ -1091,7 +1093,7 @@ function bot2_enrichAndScore() {
         if (!articleText) snippetOnly = true;
       }
 
-      // Source 4 — company website direct fetch (finds portfolio pages, about pages, asset lists)
+      // Source 4 â€” company website direct fetch (finds portfolio pages, about pages, asset lists)
       if (snippetOnly || articleText.length < 400) {
         const siteResults = serpSearch(company + ' real estate portfolio', "web").slice(0, 4);
         for (const r of siteResults) {
@@ -1110,21 +1112,21 @@ function bot2_enrichAndScore() {
         }
       }
 
-      const result = callAIJson(`You are a due-diligence analyst at Phelwick & Co. Your output feeds an AI email drafter — fact quality determines outreach quality.
+      const result = callAIJson(`You are a due-diligence analyst at Phelwick & Co. Your output feeds an AI email drafter â€” fact quality determines outreach quality.
 
 PROSPECT: ${name}, ${row[PIPE.TITLE-1]} at ${company} (${row[PIPE.LOCATION-1]})
 SOURCE: ${sourceUrl || "LinkedIn"}
 CONTENT: ${articleText || "No content available."}
 SNIPPET_ONLY: ${snippetOnly}
 
-CANDIDATE BASELINE (confirmed by Bot 1 from LinkedIn — treat as verified):
+CANDIDATE BASELINE (confirmed by Bot 1 from LinkedIn â€” treat as verified):
 Name: ${name} | Title: ${title} | Company: ${company} | Location: ${location}
 
-SCORING — apply in this order:
-SCORE CRITERIA — RENTAL ASSET OWNERS:
+SCORING â€” apply in this order:
+SCORE CRITERIA â€” RENTAL ASSET OWNERS:
 
 We target anyone who owns or manages 15+ rentable assets
-of any type — apartments, cars, offices, retail units,
+of any type â€” apartments, cars, offices, retail units,
 equipment, labour accommodation, or mixed.
 
 The operational pain: 15-20+ rental assets means 15-20+
@@ -1137,7 +1139,7 @@ Score HIGH when ALL of these are true:
 - Owns or manages 15+ rentable assets (any type)
 - "Rent" or "rental" confirmed in profile, company name,
   or public description
-- Private owner, founder, or director — not an employee
+- Private owner, founder, or director â€” not an employee
   of a large institutional rental company
 - No sophisticated rental management platform visible
   (no Yardi, MRI, or dedicated fleet management software)
@@ -1155,15 +1157,15 @@ Score LOW when:
 Flag as DISCARD when POSITIVE EVIDENCE of:
 - Employee at large institutional rental company
   (Hertz, Avis, Budget, Emaar, Hamptons, Savills etc.)
-- Broker or agent — not an owner
+- Broker or agent â€” not an owner
 - Existing sophisticated rental management platform confirmed
 
-CRITICAL RULE: Do NOT score LOW simply because no external article or content was found. LinkedIn-sourced candidates often have no press coverage — that is expected. If the candidate fits the building owner profile from their own profile, score at least MEDIUM.
+CRITICAL RULE: Do NOT score LOW simply because no external article or content was found. LinkedIn-sourced candidates often have no press coverage â€” that is expected. If the candidate fits the building owner profile from their own profile, score at least MEDIUM.
 
 FIELDS TO EXTRACT:
-research — 4 sentences maximum. Cover: (1) who they are and what the company does, (2) portfolio scale with exact numbers if stated in source, (3) named properties/locations/markets if mentioned, (4) most recent deal, expansion, or appointment. Write plainly — no adjectives, no superlatives. If no external content found, summarise what can be inferred from the candidate profile alone.
-rationale — The single most specific verifiable fact justifying the score. If external content exists, cite it (number, named asset, or location). If no external content, state: "Senior title [Title] at [Company] in premium market [Location] — no external content found." Do NOT state "no verifiable information" for senior-title candidates.
-portfolio — Concise scale from source only. E.g. "40+ assets, UAE" or "£500m AUM, London" or "" if not in source.
+research â€” 4 sentences maximum. Cover: (1) who they are and what the company does, (2) portfolio scale with exact numbers if stated in source, (3) named properties/locations/markets if mentioned, (4) most recent deal, expansion, or appointment. Write plainly â€” no adjectives, no superlatives. If no external content found, summarise what can be inferred from the candidate profile alone.
+rationale â€” The single most specific verifiable fact justifying the score. If external content exists, cite it (number, named asset, or location). If no external content, state: "Senior title [Title] at [Company] in premium market [Location] â€” no external content found." Do NOT state "no verifiable information" for senior-title candidates.
+portfolio â€” Concise scale from source only. E.g. "40+ assets, UAE" or "Â£500m AUM, London" or "" if not in source.
 
 If SNIPPET_ONLY is true and score would be HIGH, cap at MEDIUM. Append "[SNIPPET_ONLY]" to rationale.
 Return ONLY raw JSON, no markdown:
@@ -1182,7 +1184,7 @@ Return ONLY raw JSON, no markdown:
       else                                scoreCell.setBackground("#2b0a0a").setFontColor("#f87171");
       success++;
     } catch(e) {
-      sheet.getRange(i+1, PIPE.NOTES).setValue("RETRY — BOT2_ERR: " + e.message);
+      sheet.getRange(i+1, PIPE.NOTES).setValue("RETRY â€” BOT2_ERR: " + e.message);
       failures++;
     }
     Utilities.sleep(500);
@@ -1194,7 +1196,7 @@ Return ONLY raw JSON, no markdown:
 }
 
 // ============================================================
-// BOT 3 — DEEP RESEARCH + EMAIL FINDING
+// BOT 3 â€” DEEP RESEARCH + EMAIL FINDING
 // ============================================================
 function bot3_deepResearch() {
   const START   = Date.now();
@@ -1219,7 +1221,7 @@ function bot3_deepResearch() {
     const company   = row[PIPE.COMPANY    - 1];
 
     try {
-      // One SERP search per row — snippets only, no article fetch
+      // One SERP search per row â€” snippets only, no article fetch
       const results = serpSearch('"' + name + '" "' + company + '" rental assets', "web");
       const snippets = results.slice(0, 3)
         .map(r => r.snippet || r.title || "")
@@ -1235,7 +1237,7 @@ function bot3_deepResearch() {
    If unknown write: UNKNOWN
 2. What type of assets are they?
    (apartments / cars / offices / retail / equipment /
-    labour accommodation / mixed — pick the closest)
+    labour accommodation / mixed â€” pick the closest)
    If unknown write: UNKNOWN
 
 Return ONLY raw JSON:
@@ -1254,7 +1256,7 @@ ${snippets}`, MODEL_LARGE, 1000);
       sheet.getRange(i+1, PIPE.DEEP).setValue(deepContext);
       success++;
     } catch(e) {
-      sheet.getRange(i+1, PIPE.NOTES).setValue("RETRY — BOT3_ERR: " + e.message);
+      sheet.getRange(i+1, PIPE.NOTES).setValue("RETRY â€” BOT3_ERR: " + e.message);
       failures++;
     }
     Utilities.sleep(600);
@@ -1326,7 +1328,7 @@ function tryHunterLinkedIn(linkedinUrl, keysUsed) {
 }
 
 function tryApollo(linkedinUrl, keysUsed) {
-  // Apollo /v1/people/match requires a paid plan — skip gracefully on 403
+  // Apollo /v1/people/match requires a paid plan â€” skip gracefully on 403
   if (!linkedinUrl) return ["", 0];
   for (const key of getApolloKeys()) {
     try {
@@ -1405,15 +1407,15 @@ function trySnov(linkedinUrl, keysUsed) {
   return ["", 0];
 }
 
-// ── PHELWICK VOICE RULES (shared by Bot 4 and Bot 5) ────────
+// â”€â”€ PHELWICK VOICE RULES (shared by Bot 4 and Bot 5) â”€â”€â”€â”€â”€â”€â”€â”€
 const VOICE_RULES = `
-FIRM: Phelwick & Co. — a private, invitation-only intelligence and data infrastructure advisory for elite real estate principals.
+FIRM: Phelwick & Co. â€” a private, invitation-only intelligence and data infrastructure advisory for elite real estate principals.
 
-ATTITUDE: We do not chase clients. We identify principals worthy of our attention, evaluate them quietly, and extend a considered invitation — on our terms. The email must feel like receiving a note from a private bank, not a vendor pitch. The recipient should feel selected, not targeted.
+ATTITUDE: We do not chase clients. We identify principals worthy of our attention, evaluate them quietly, and extend a considered invitation â€” on our terms. The email must feel like receiving a note from a private bank, not a vendor pitch. The recipient should feel selected, not targeted.
 
-VOCABULARY — USE NATURALLY: principal, engagement, advisory, bespoke, mandate, stewardship, architecture, consolidate, intelligence, retained, invitation, portfolio, complexity, scale, infrastructure, discretion
+VOCABULARY â€” USE NATURALLY: principal, engagement, advisory, bespoke, mandate, stewardship, architecture, consolidate, intelligence, retained, invitation, portfolio, complexity, scale, infrastructure, discretion
 
-VOCABULARY — NEVER USE: clients, customers, users, features, pricing, plans, packages, solutions, seamless, innovative, cutting-edge, revolutionary, disruptive, game-changing, excited, thrilled, passionate, leverage, synergy, unlock, empower, streamline, get started, sign up, reach out, touch base, circle back, hop on a call
+VOCABULARY â€” NEVER USE: clients, customers, users, features, pricing, plans, packages, solutions, seamless, innovative, cutting-edge, revolutionary, disruptive, game-changing, excited, thrilled, passionate, leverage, synergy, unlock, empower, streamline, get started, sign up, reach out, touch base, circle back, hop on a call
 
 TONE RULES:
 - No exclamation points. Ever.
@@ -1426,36 +1428,36 @@ TONE RULES:
 - Never explain what Phelwick does in more than one sentence.
 - Never use the word "I" more than once per email.
 - We are not asking for their business. We are offering our attention.
-- Open with the recipient's first name only — standalone, full stop. Never in a salutation phrase. "James." not "Dear James," not "Hi James."
+- Open with the recipient's first name only â€” standalone, full stop. Never in a salutation phrase. "James." not "Dear James," not "Hi James."
 - Never fabricate a fact. If no specific, verifiable fact exists in the research data, the draft must not be written.
-- Name the actual things that break. Not "operational complexity" or "data challenges" — specific systems and records: transaction records, yield models, deal flow, subledgers, counterparty intelligence, LP reporting cadences, asset registers.
+- Name the actual things that break. Not "operational complexity" or "data challenges" â€” specific systems and records: transaction records, yield models, deal flow, subledgers, counterparty intelligence, LP reporting cadences, asset registers.
 
-STRUCTURE (exactly — do not deviate from this format):
+STRUCTURE (exactly â€” do not deviate from this format):
 Line 1: Recipient's first name only, followed by a full stop. Nothing else on this line.
-Paragraph 1: Start with "Your" — one specific, verifiable move or fact about their portfolio, stated plainly. Then describe the operational consequence of that move in precise technical terms — name the actual things that break or become constrained. Use a dash or second sentence to connect the fact to the consequence.
+Paragraph 1: Start with "Your" â€” one specific, verifiable move or fact about their portfolio, stated plainly. Then describe the operational consequence of that move in precise technical terms â€” name the actual things that break or become constrained. Use a dash or second sentence to connect the fact to the consequence.
 [Blank line]
-Paragraph 2 (two to three short sentences): What Phelwick works on and who it works with. What Phelwick is not. What Phelwick does not do — stated as operational fact, not a marketing claim.
+Paragraph 2 (two to three short sentences): What Phelwick works on and who it works with. What Phelwick is not. What Phelwick does not do â€” stated as operational fact, not a marketing claim.
 [Blank line]
 Paragraph 3 (one sentence): Decision belongs entirely with them. No ask, no urgency, no link, no Calendly. "If this is a conversation worth having, we are easy to reach." or equivalent.
 [Blank line]
-Sign-off: Phelwick & Co. (nothing else — no name, no title, no phone)
+Sign-off: Phelwick & Co. (nothing else â€” no name, no title, no phone)
 [Blank line]
 Market footer.`;
 
-const WRONG_TONE_EXAMPLE = `WRONG — never write like either of these:
+const WRONG_TONE_EXAMPLE = `WRONG â€” never write like either of these:
 
 (1) Salesy/informal: "Hi Mohammed, I came across your impressive work at Middle World Group and I'm really excited about what you're building! We help real estate leaders like you streamline their data infrastructure. Would love to hop on a quick call to share some ideas. Let me know!"
 
-(2) Third-person company description — reads like a pitch, not a selection: "Elite Property DXB's integrated platform across Dubai's commercial market reflects a position that few brokerages reach before outgrowing their operational infrastructure. Phelwick & Co. works with a carefully chosen group of principals each quarter. If this is of any relevance, we are glad to make the time."
+(2) Third-person company description â€” reads like a pitch, not a selection: "Elite Property DXB's integrated platform across Dubai's commercial market reflects a position that few brokerages reach before outgrowing their operational infrastructure. Phelwick & Co. works with a carefully chosen group of principals each quarter. If this is of any relevance, we are glad to make the time."
 
 Both are wrong. The first is too eager. The second opens with a company description instead of a specific move, and reads like a vendor pitch disguised as a note.`;
 
-const RIGHT_TONE_EXAMPLE = `CALIBRATION EXAMPLES — study these exactly. Match the length, register, sentence rhythm, and structure precisely. Do not deviate.
+const RIGHT_TONE_EXAMPLE = `CALIBRATION EXAMPLES â€” study these exactly. Match the length, register, sentence rhythm, and structure precisely. Do not deviate.
 
 DRAFT A (director@phelwick.pro):
 James.
 
-Your expansion into Dubai South's commercial corridor is the kind of move that tends to quietly fracture the data layer underneath it — transaction records, yield models, and deal flow across submarkets that were never designed to talk to each other.
+Your expansion into Dubai South's commercial corridor is the kind of move that tends to quietly fracture the data layer underneath it â€” transaction records, yield models, and deal flow across submarkets that were never designed to talk to each other.
 
 Phelwick & Co. works with a small number of principals navigating exactly this. We are not a vendor. We do not take on more than we can work with closely.
 
@@ -1465,10 +1467,10 @@ Phelwick & Co.
 
 Should you prefer not to receive further correspondence, do let us know.
 
-DRAFT B (partnerships@phelwick.pro) — same structure, different technical angle on the operational consequence:
+DRAFT B (partnerships@phelwick.pro) â€” same structure, different technical angle on the operational consequence:
 James.
 
-Your expansion into Dubai South's commercial corridor surfaces a specific tension in the advisory layer beneath it — deal flow sequencing, counterparty intelligence, and market-positioning data that were each managed on separate cadences now need to operate as one.
+Your expansion into Dubai South's commercial corridor surfaces a specific tension in the advisory layer beneath it â€” deal flow sequencing, counterparty intelligence, and market-positioning data that were each managed on separate cadences now need to operate as one.
 
 Phelwick & Co. works with a small number of principals on exactly this kind of transition. We are not a software provider. We do not maintain mandates we cannot give close attention to.
 
@@ -1479,7 +1481,7 @@ Phelwick & Co.
 Should you prefer not to receive further correspondence, do let us know.`;
 
 // ============================================================
-// BOT 4 — DRAFT EMAILS
+// BOT 4 â€” DRAFT EMAILS
 // ============================================================
 function bot4_draftEmails() {
   const START   = Date.now();
@@ -1523,16 +1525,16 @@ ${WRONG_TONE_EXAMPLE}
 ${RIGHT_TONE_EXAMPLE}
 
 PROSPECT CONTEXT:
-This person owns or manages a rental portfolio — any asset type (apartments, cars, offices, retail units, equipment, or mixed). The asset count is in the DEEP column in this format: "Asset count: [X] | Asset type: [Y]".
+This person owns or manages a rental portfolio â€” any asset type (apartments, cars, offices, retail units, equipment, or mixed). The asset count is in the DEEP column in this format: "Asset count: [X] | Asset type: [Y]".
 
 Read the DEEP column first. Build the email around:
 - The specific asset type they manage
 - The specific operational pain that asset type creates at their scale (15-20+ units/vehicles/assets)
 
 The pain is always the same at this scale:
-contracts, renewal dates, payment tracking, maintenance schedules, and availability — all fragmented, never in one place.
+contracts, renewal dates, payment tracking, maintenance schedules, and availability â€” all fragmented, never in one place.
 
-We provide one private dashboard — built for their operation, maintained entirely by Phelwick.
+We provide one private dashboard â€” built for their operation, maintained entirely by Phelwick.
 
 DRAFT A RULES (director@phelwick.pro):
 - Opens with first name only, full stop.
@@ -1546,18 +1548,18 @@ DRAFT A RULES (director@phelwick.pro):
 - Under 110 words. Sign off: Phelwick & Co.
 
 DRAFT B RULES (partnerships@phelwick.pro):
-- Opens with the operational complexity angle — no name.
+- Opens with the operational complexity angle â€” no name.
 - Leads with the pain specific to their asset type and scale.
 - References their portfolio second.
-- Positions Phelwick as providing one private dashboard — built for the operation, maintained by us.
+- Positions Phelwick as providing one private dashboard â€” built for the operation, maintained by us.
 - Under 130 words. Sign off: Phelwick & Co.
 
-EXAMPLE DRAFT A — apartment rental owner with 23 units:
+EXAMPLE DRAFT A â€” apartment rental owner with 23 units:
 "Sara.
 
-Managing 23 rental units across Jumeirah Village Circle and Al Barsha — tenancy renewals, payment tracking, maintenance queues — from disconnected systems quietly becomes the ceiling on what you can add next.
+Managing 23 rental units across Jumeirah Village Circle and Al Barsha â€” tenancy renewals, payment tracking, maintenance queues â€” from disconnected systems quietly becomes the ceiling on what you can add next.
 
-Phelwick & Co. works with a small number of rental principals on exactly this — one private dashboard, built for your portfolio, maintained by us.
+Phelwick & Co. works with a small number of rental principals on exactly this â€” one private dashboard, built for your portfolio, maintained by us.
 
 If this is a conversation worth having, we are easy to reach.
 
@@ -1566,12 +1568,12 @@ Phelwick & Co.
 Should you prefer not to receive further correspondence,
 do let us know."
 
-EXAMPLE DRAFT A — car rental owner with 40 vehicles:
+EXAMPLE DRAFT A â€” car rental owner with 40 vehicles:
 "Ahmed.
 
 A 40-vehicle rental fleet generates booking records, maintenance schedules, and availability windows that no spreadsheet was designed to consolidate at this volume.
 
-Phelwick & Co. works with a small number of fleet and rental principals on exactly this — one private dashboard, built for your operation, maintained by us.
+Phelwick & Co. works with a small number of fleet and rental principals on exactly this â€” one private dashboard, built for your operation, maintained by us.
 
 If this is a conversation worth having, we are easy to reach.
 
@@ -1580,7 +1582,7 @@ Phelwick & Co.
 Should you prefer not to receive further correspondence,
 do let us know."
 
-All other email rules unchanged — subject line logic, footer, no exclamation points, body is source of truth for subject line, first name only opening for Draft A.
+All other email rules unchanged â€” subject line logic, footer, no exclamation points, body is source of truth for subject line, first name only opening for Draft A.
 
 RECIPIENT: ${name}, ${title} at ${company} (${market} market)
 RESEARCH NOTES: ${research}
@@ -1589,7 +1591,7 @@ FOOTER FOR THIS MARKET: ${footer.trim()}`;
 
       const draftAText = callAIEmail(base + `
 
-TASK — DRAFT A (from director@phelwick.pro):
+TASK â€” DRAFT A (from director@phelwick.pro):
 Follow the DRAFT A RULES above exactly. Open with the recipient's first name only, full stop.
 
 CRITICAL: The fact must come directly from the DEEP column and must be specific and verifiable. If no such fact exists, output only this exact word and nothing else:
@@ -1598,14 +1600,14 @@ NEEDS_MANUAL_REVIEW
 Under 110 words excluding footer. No subject line. No labels. Return plain text only.`);
 
       if (draftAText === 'NEEDS_MANUAL_REVIEW') {
-        sheet.getRange(i+1, PIPE.NOTES).setValue('NEEDS_MANUAL_REVIEW — no verifiable fact found for email opener');
+        sheet.getRange(i+1, PIPE.NOTES).setValue('NEEDS_MANUAL_REVIEW â€” no verifiable fact found for email opener');
         failures++;
         continue;
       }
 
       const draftBText = callAIEmail(base + `
 
-TASK — DRAFT B (from partnerships@phelwick.pro):
+TASK â€” DRAFT B (from partnerships@phelwick.pro):
 Follow the DRAFT B RULES above exactly.
 
 CRITICAL: Same verifiable fact requirement as Draft A. If no verifiable fact exists, output only: NEEDS_MANUAL_REVIEW
@@ -1613,7 +1615,7 @@ CRITICAL: Same verifiable fact requirement as Draft A. If no verifiable fact exi
 Under 130 words excluding footer. No subject line. No labels. Return plain text only.`);
 
       if (draftBText === 'NEEDS_MANUAL_REVIEW') {
-        sheet.getRange(i+1, PIPE.NOTES).setValue('NEEDS_MANUAL_REVIEW — no verifiable fact found for email opener');
+        sheet.getRange(i+1, PIPE.NOTES).setValue('NEEDS_MANUAL_REVIEW â€” no verifiable fact found for email opener');
         failures++;
         continue;
       }
@@ -1630,7 +1632,7 @@ Under 130 words excluding footer. No subject line. No labels. Return plain text 
       sheet.getRange(i+1, PIPE.NOTES    ).setValue(getOptimalSendTime(market));
       drafted++;
     } catch(e) {
-      sheet.getRange(i+1, PIPE.NOTES).setValue("RETRY — BOT4_ERR: " + e.message);
+      sheet.getRange(i+1, PIPE.NOTES).setValue("RETRY â€” BOT4_ERR: " + e.message);
       failures++;
     }
     Utilities.sleep(800);
@@ -1644,7 +1646,7 @@ Under 130 words excluding footer. No subject line. No labels. Return plain text 
 }
 
 // ============================================================
-// BOT 5 — MONITOR REPLIES
+// BOT 5 â€” MONITOR REPLIES
 // ============================================================
 function bot5_monitorReplies() {
   const START      = Date.now();
@@ -1690,16 +1692,16 @@ function bot5_monitorReplies() {
           if (new Date() < retryDate) continue;
         }
       } else if (existingClass && existingClass !== "AUTO_REPLY") {
-        continue; // already classified definitively — skip
+        continue; // already classified definitively â€” skip
       }
 
       const body = lastMsg.getPlainBody().substring(0, 1000);
       const classification = callAI(
         `Classify this email reply received by Phelwick & Co.:
-CONFIRMED — genuine interest, wants to talk
-DENIED — asked not to be contacted
-RE_EMAIL — ambiguous, needs follow-up, or a question was asked
-AUTO_REPLY — automated out-of-office or vacation responder
+CONFIRMED â€” genuine interest, wants to talk
+DENIED â€” asked not to be contacted
+RE_EMAIL â€” ambiguous, needs follow-up, or a question was asked
+AUTO_REPLY â€” automated out-of-office or vacation responder
 Reply: ${body}
 Return ONLY one word: CONFIRMED, DENIED, RE_EMAIL, or AUTO_REPLY`, MODEL_LARGE, 20).trim().toUpperCase();
 
@@ -1727,7 +1729,7 @@ Return ONLY one word: CONFIRMED, DENIED, RE_EMAIL, or AUTO_REPLY`, MODEL_LARGE, 
       }
 
       if (finalClass === "AUTO_REPLY") {
-        // Set a 7-day retry window — Bot 5 will re-classify after that date
+        // Set a 7-day retry window â€” Bot 5 will re-classify after that date
         const retryAfter = new Date();
         retryAfter.setDate(retryAfter.getDate() + 7);
         const retryStr = retryAfter.toISOString().substring(0, 10);
@@ -1747,7 +1749,7 @@ Return ONLY one word: CONFIRMED, DENIED, RE_EMAIL, or AUTO_REPLY`, MODEL_LARGE, 
             const sentDate = new Date(sentDateMatch[1]);
             const daysSinceSent = (new Date() - sentDate) / (1000 * 60 * 60 * 24);
             if (daysSinceSent < 10) {
-              console.log("RE_EMAIL for " + fromEmail + " — 10-day minimum not met (" + Math.round(daysSinceSent) + " days). Skipping follow-up draft.");
+              console.log("RE_EMAIL for " + fromEmail + " â€” 10-day minimum not met (" + Math.round(daysSinceSent) + " days). Skipping follow-up draft.");
               classified++;
               continue;
             }
@@ -1757,29 +1759,29 @@ Return ONLY one word: CONFIRMED, DENIED, RE_EMAIL, or AUTO_REPLY`, MODEL_LARGE, 
             ? "If you would prefer not to hear from us, a brief reply to that effect is sufficient."
             : "Should you prefer not to receive further correspondence, do let us know.";
 
-          // count=0 → Email 2 (standard follow-up); count=1 → Email 3 (final note)
+          // count=0 â†’ Email 2 (standard follow-up); count=1 â†’ Email 3 (final note)
           const isFirst = count === 0;
           const followupCalibration = isFirst
-            ? `CALIBRATION — match this exactly in length, tone, and structure:
+            ? `CALIBRATION â€” match this exactly in length, tone, and structure:
 
 "We appreciate that correspondence of this nature competes for attention at this level.
 
-The invitation remains open — a single conversation, no agenda attached.
+The invitation remains open â€” a single conversation, no agenda attached.
 
 Phelwick & Co.
 
 ${footer}"
 
 TASK: Write the follow-up email. Acknowledge the silence without apology. Restate the invitation without repeating any detail from the original email. Under 50 words excluding sign-off and footer. Return plain text only.`
-            : `CALIBRATION — match this exactly in length, tone, and structure:
+            : `CALIBRATION â€” match this exactly in length, tone, and structure:
 
-"We will not trouble you further — though if the question of data infrastructure across your portfolio becomes pressing, we remain available.
+"We will not trouble you further â€” though if the question of data infrastructure across your portfolio becomes pressing, we remain available.
 
 Phelwick & Co.
 
 ${footer}"
 
-TASK: Write the final note. Gracefully close the sequence — no pressure, no agenda. Gesture to the specific operational challenge relevant to this recipient's market and portfolio. Under 50 words excluding sign-off and footer. Return plain text only.`;
+TASK: Write the final note. Gracefully close the sequence â€” no pressure, no agenda. Gesture to the specific operational challenge relevant to this recipient's market and portfolio. Under 50 words excluding sign-off and footer. Return plain text only.`;
 
           const draft = callAI(`${VOICE_RULES}
 
@@ -1809,7 +1811,7 @@ function dailyHealthCheck() {
   const hoursSince = (Date.now() - lastRun.getTime()) / 3600000;
   if (hoursSince > 26) {
     GmailApp.sendEmail(Session.getActiveUser().getEmail(),
-      "Phelwick Pipeline — No activity in 26 hours",
+      "Phelwick Pipeline â€” No activity in 26 hours",
       "Last bot run was " + Math.round(hoursSince) + " hours ago. Check Apps Script triggers.");
   }
 }
@@ -1856,12 +1858,12 @@ function weeklyBackup() {
     const csv  = data.map(row => row.map(cell => '"' + String(cell).replace(/"/g, '""') + '"').join(",")).join("\n");
     folder.createFile("Phelwick_" + name + "_" + date + ".csv", csv, MimeType.CSV);
   });
-  writeLog("BACKUP", 0, 3, 0, [], 0, "Weekly backup — 3 CSVs saved to Drive.");
+  writeLog("BACKUP", 0, 3, 0, [], 0, "Weekly backup â€” 3 CSVs saved to Drive.");
 }
 
 
 // ============================================================
-// DEBUG PIPELINE — logs email status for all PIPELINE rows
+// DEBUG PIPELINE â€” logs email status for all PIPELINE rows
 // ============================================================
 function debugEmailStatus() {
   const data = SHEET(S_PIPE).getDataRange().getValues();
@@ -1874,16 +1876,16 @@ function debugEmailStatus() {
     const dup     = row[PIPE.EMAIL_DUP - 1] || "";
     if (!name) return;
     if (email) {
-      console.log("[" + (i+1) + "] " + name + " (" + tag + ") → EMAIL: " + email + " (" + conf + "%)");
+      console.log("[" + (i+1) + "] " + name + " (" + tag + ") â†’ EMAIL: " + email + " (" + conf + "%)");
     } else if (dup) {
-      console.log("[" + (i+1) + "] " + name + " (" + tag + ") → " + dup);
+      console.log("[" + (i+1) + "] " + name + " (" + tag + ") â†’ " + dup);
     } else {
-      console.log("[" + (i+1) + "] " + name + " (" + tag + ") → no email, no note yet");
+      console.log("[" + (i+1) + "] " + name + " (" + tag + ") â†’ no email, no note yet");
     }
   });
 }
 
-// DEBUG NEWS — logs raw SERP results for news queries
+// DEBUG NEWS â€” logs raw SERP results for news queries
 // ============================================================
 function debugNewsSource() {
   const queries = NEWS_QUERY_POOL.slice(0, 3);
@@ -1900,13 +1902,13 @@ function debugNewsSource() {
   }
 }
 
-// PING — no scope needed, tests clasp run connectivity
+// PING â€” no scope needed, tests clasp run connectivity
 // ============================================================
 function ping() {
   return "pong from Phelwick Pipeline at " + new Date().toISOString();
 }
 
-// checkApiKeys — tests external APIs only, no Sheets needed
+// checkApiKeys â€” tests external APIs only, no Sheets needed
 function checkApiKeys() {
   console.log("=== API KEY CHECK ===");
   try {
@@ -1950,7 +1952,7 @@ function debugAll() {
   const props    = PropertiesService.getScriptProperties();
   const ssId     = props.getProperty("SPREADSHEET_ID");
   const testMode = props.getProperty("TEST_MODE");
-  console.log("SPREADSHEET_ID = " + (ssId || "NOT SET — run bootstrapProject first"));
+  console.log("SPREADSHEET_ID = " + (ssId || "NOT SET â€” run bootstrapProject first"));
   console.log("TEST_MODE = " + (testMode || "not set"));
 
   try {
@@ -1998,24 +2000,24 @@ function clearAllExceptCandidates() {
 }
 
 // ============================================================
-// SETUP TRIGGERS — call once to install the full schedule
+// SETUP TRIGGERS â€” call once to install the full schedule
 // Deletes all existing triggers first, then installs fresh ones.
 //
 // SCHEDULE (all times Dubai/GST unless noted):
-//   Bot 1 — 06:00 daily           (3 new candidates/day, ~5 SERP credits)
-//   Bot 2 — 08:00 / 14:00 daily   (enriches new PIPELINE rows, ~4 SERP credits)
-//   Bot 3 — 09:00 / 15:00 daily   (deep research + email, ~4 SERP + 1–2 Hunter credits)
-//   Bot 4 — 10:00 / 16:00 daily   (drafts for rows with emails, OpenRouter only)
-//   Bot 5 — every 2h              (Gmail only — no API cost)
+//   Bot 1 â€” 06:00 daily           (3 new candidates/day, ~5 SERP credits)
+//   Bot 2 â€” 08:00 / 14:00 daily   (enriches new PIPELINE rows, ~4 SERP credits)
+//   Bot 3 â€” 09:00 / 15:00 daily   (deep research + email, ~4 SERP + 1â€“2 Hunter credits)
+//   Bot 4 â€” 10:00 / 16:00 daily   (drafts for rows with emails, OpenRouter only)
+//   Bot 5 â€” every 2h              (Gmail only â€” no API cost)
 //
 // DAILY API BUDGET:
-//   SERP: ~13 calls → ~390/month (safe with 3 keys × 100 limit or 1 paid key)
-//   Hunter: ~2–3 calls → ~75/month (safe with 3 keys × 25 limit)
+//   SERP: ~13 calls â†’ ~390/month (safe with 3 keys Ã— 100 limit or 1 paid key)
+//   Hunter: ~2â€“3 calls â†’ ~75/month (safe with 3 keys Ã— 25 limit)
 //   OpenRouter: free, no hard limit
 //   Tomba / GetProspect / Snov: minimal, free tiers sufficient
 // ============================================================
 // ============================================================
-// WEB API — doGet / doPost for Vercel operations UI
+// WEB API â€” doGet / doPost for Vercel operations UI
 // Deploy this script as a Web App (Execute as: Me, Anyone)
 // then set APPS_SCRIPT_URL in Vercel env vars.
 // ============================================================
@@ -2027,6 +2029,8 @@ function doGet(e) {
     if (action === 'pipeline')   return _jsonResp(apiGetPipeline());
     if (action === 'testDraftModel') return _jsonResp(testDraftModel());
     if (action === 'testEmailDraft') return _jsonResp(testEmailDraft());
+    if (action === 'validateToken') return _jsonResp(apiValidateToken(e.parameter.token));
+    if (action === 'getConfirmedClients') return _jsonResp(apiGetConfirmedClients());
     return _jsonResp({ ping: 'pong', time: new Date().toISOString() });
   } catch (err) {
     return _jsonResp({ error: err.message });
@@ -2055,6 +2059,9 @@ function doPost(e) {
     if (action === 'undoDiscardPipeline')  return _jsonResp(apiUndoDiscardPipeline(body));
     if (action === 'manualAddToPipeline')  return _jsonResp(apiManualAddToPipeline(body));
     if (action === 'undoManualAdd')        return _jsonResp(apiUndoManualAdd(body));
+    if (action === 'generateToken')        return _jsonResp(apiGenerateToken(body));
+    if (action === 'submitIntake')         return _jsonResp(apiSubmitIntake(body));
+    if (action === 'undoGenerateToken')    return _jsonResp(apiUndoGenerateToken(body));
     return _jsonResp({ error: 'unknown action: ' + action });
   } catch (err) {
     return _jsonResp({ error: err.message });
@@ -2292,7 +2299,7 @@ function apiApproveFollowup(body) {
 }
 
 // ============================================================
-// ORCHESTRATOR — runs every 5 min, picks up pipeline work
+// ORCHESTRATOR â€” runs every 5 min, picks up pipeline work
 // immediately after any UI action (KEEP, RESEARCH_OK, draft pick)
 // Only one heavy bot runs per invocation to stay within the
 // 6-minute Apps Script execution limit.
@@ -2301,7 +2308,7 @@ function orchestrate() {
   const candData = SHEET(S_CAND).getDataRange().getValues();
   const pipe     = SHEET(S_PIPE).getDataRange().getValues();
 
-  // Step 1 — promote KEEP candidates (fast, no API cost)
+  // Step 1 â€” promote KEEP candidates (fast, no API cost)
   const hasKeep = candData.slice(1).some(function(r) {
     return (r[CAND.DECISION-1]||'').toString().trim().toUpperCase() === 'KEEP';
   });
@@ -2314,27 +2321,27 @@ function orchestrate() {
   const rows = SHEET(S_PIPE).getDataRange().getValues().slice(1)
     .filter(function(r) { return (r[PIPE.NAME-1]||'').toString().trim(); });
 
-  // Step 2 — unscored PIPELINE rows → Bot 2 (skip rows with no company — Bot 2 can't score them)
+  // Step 2 â€” unscored PIPELINE rows â†’ Bot 2 (skip rows with no company â€” Bot 2 can't score them)
   if (rows.some(function(r) { return r[PIPE.NAME-1] && r[PIPE.COMPANY-1] && !r[PIPE.SCORE-1]; })) {
-    console.log("Orchestrate: unscored rows found — running Bot 2.");
+    console.log("Orchestrate: unscored rows found â€” running Bot 2.");
     bot2_enrichAndScore();
     return;
   }
 
   const botTargets  = ['HIGH', 'MEDIUM'];
 
-  // Step 3 — approved (RESEARCH_OK=OK) HIGH row with no DEEP yet → Bot 3
+  // Step 3 â€” approved (RESEARCH_OK=OK) HIGH row with no DEEP yet â†’ Bot 3
   if (rows.some(function(r) {
     return botTargets.includes((r[PIPE.SCORE-1]||'').toString().trim()) &&
            (r[PIPE.RESEARCH_OK-1]||'').toString().trim() === 'OK' &&
            !r[PIPE.DEEP-1];
   })) {
-    console.log("Orchestrate: approved research without deep data — running Bot 3.");
+    console.log("Orchestrate: approved research without deep data â€” running Bot 3.");
     bot3_deepResearch();
     return;
   }
 
-  // Step 4 — has email + approved HIGH row + no draft + not flagged → Bot 4
+  // Step 4 â€” has email + approved HIGH row + no draft + not flagged â†’ Bot 4
   if (rows.some(function(r) {
     return r[PIPE.EMAIL-1] &&
            botTargets.includes((r[PIPE.SCORE-1]||'').toString().trim()) &&
@@ -2342,24 +2349,24 @@ function orchestrate() {
            !r[PIPE.DRAFT_A-1] &&
            !(r[PIPE.NOTES-1]||'').toString().includes('NEEDS_MANUAL_REVIEW');
   })) {
-    console.log("Orchestrate: researched rows without drafts — running Bot 4.");
+    console.log("Orchestrate: researched rows without drafts â€” running Bot 4.");
     bot4_draftEmails();
     return;
   }
 
-  // Step 5 — draft approved but not yet sent → send
+  // Step 5 â€” draft approved but not yet sent â†’ send
   if (rows.some(function(r) {
     const ap = (r[PIPE.APPROVAL-1]||'').toString().trim().toUpperCase();
     const st = (r[PIPE.SEND_STATUS-1]||'').toString().trim();
     return ['A','B','OK'].includes(ap) && st !== 'SENT';
   })) {
-    console.log("Orchestrate: approved drafts pending send — running sendApproved.");
+    console.log("Orchestrate: approved drafts pending send â€” running sendApproved.");
     sendApproved();
   }
 }
 
 // ============================================================
-// SCHEDULED MAINTENANCE — runs daily at 03:00 Dubai
+// SCHEDULED MAINTENANCE â€” runs daily at 03:00 Dubai
 // Archives DENIED/DORMANT rows on the 1st of each month
 // ============================================================
 function scheduledMaintenance() {
@@ -2373,20 +2380,20 @@ function scheduledMaintenance() {
 // ============================================================
 // SETUP TRIGGERS
 // Run once after bootstrapProject() to install the full schedule.
-// Safe to re-run — wipes all existing triggers first.
+// Safe to re-run â€” wipes all existing triggers first.
 //
 // SCHEDULE (all times Dubai/GST UTC+4):
-//   Bot 1         — 06:00 daily         (finds 3 candidates)
-//   Orchestrate   — every 5 min         (promotes, scores, researches, drafts, sends)
-//   Bot 5         — every 2h            (Gmail reply monitoring)
-//   Health check  — 08:00 daily         (alerts if pipeline stalls >26h)
-//   Weekly backup — Monday 02:00        (exports 3 CSVs to Drive)
-//   Maintenance   — daily 03:00         (archives DENIED/DORMANT on 1st of month)
+//   Bot 1         â€” 06:00 daily         (finds 3 candidates)
+//   Orchestrate   â€” every 5 min         (promotes, scores, researches, drafts, sends)
+//   Bot 5         â€” every 2h            (Gmail reply monitoring)
+//   Health check  â€” 08:00 daily         (alerts if pipeline stalls >26h)
+//   Weekly backup â€” Monday 02:00        (exports 3 CSVs to Drive)
+//   Maintenance   â€” daily 03:00         (archives DENIED/DORMANT on 1st of month)
 // ============================================================
 function setupTriggers() {
   ScriptApp.getProjectTriggers().forEach(function(t) { ScriptApp.deleteTrigger(t); });
 
-  // Bot 1 — 3x daily: 06:00, 12:00, 18:00 Dubai (9 candidates/day)
+  // Bot 1 â€” 3x daily: 06:00, 12:00, 18:00 Dubai (9 candidates/day)
   ScriptApp.newTrigger("bot1_findCandidates")
     .timeBased().atHour(6).everyDays(1).inTimezone("Asia/Dubai").create();
   ScriptApp.newTrigger("bot1_findCandidates")
@@ -2394,11 +2401,11 @@ function setupTriggers() {
   ScriptApp.newTrigger("bot1_findCandidates")
     .timeBased().atHour(18).everyDays(1).inTimezone("Asia/Dubai").create();
 
-  // Orchestrator — reacts to UI actions within 5 minutes
+  // Orchestrator â€” reacts to UI actions within 5 minutes
   ScriptApp.newTrigger("orchestrate")
     .timeBased().everyMinutes(5).create();
 
-  // Bot 5 — Gmail reply monitoring (no API cost)
+  // Bot 5 â€” Gmail reply monitoring (no API cost)
   ScriptApp.newTrigger("bot5_monitorReplies")
     .timeBased().everyHours(2).create();
 
@@ -2406,11 +2413,11 @@ function setupTriggers() {
   ScriptApp.newTrigger("dailyHealthCheck")
     .timeBased().atHour(8).everyDays(1).inTimezone("Asia/Dubai").create();
 
-  // Weekly backup — every Monday at 02:00 Dubai
+  // Weekly backup â€” every Monday at 02:00 Dubai
   ScriptApp.newTrigger("weeklyBackup")
     .timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(2).inTimezone("Asia/Dubai").create();
 
-  // Monthly archive check — daily at 03:00, runs archive on 1st of month
+  // Monthly archive check â€” daily at 03:00, runs archive on 1st of month
   ScriptApp.newTrigger("scheduledMaintenance")
     .timeBased().atHour(3).everyDays(1).inTimezone("Asia/Dubai").create();
 
@@ -2425,7 +2432,7 @@ function testEmailDraft() {
 RESEARCH NOTES: John Smith is CEO of ABC Properties, a real estate firm in Dubai.
 DEEP RESEARCH: ABC Properties manages a portfolio of 35 assets across Dubai and Abu Dhabi.
 
-TASK — DRAFT A (from director@phelwick.pro):
+TASK â€” DRAFT A (from director@phelwick.pro):
 Write a short email. First name on line 1. One paragraph with a specific fact. Then Phelwick intro. Then sign off.
 Under 80 words. No subject line. Return plain text only.`;
   try {
@@ -2476,4 +2483,191 @@ function testDraftModel() {
     }
   }
   return { ok: false, model: model, error: "All keys failed", results: results };
+}
+
+// ============================================================
+// INTAKE TOKEN MANAGEMENT
+// ============================================================
+
+function ensureTokensSheet() {
+  let sheet = SHEET(S_TOKENS);
+  if (!sheet) {
+    sheet = SS().insertSheet(S_TOKENS);
+    sheet.appendRow(["TOKEN", "CLIENT_ROW_ID", "CLIENT_NAME", "NDA_DATE", "CREATED_AT", "EXPIRES_AT", "USED"]);
+  }
+  return sheet;
+}
+
+function generateTokenString() {
+  const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  let token = '';
+  for (let i = 0; i < 10; i++) {
+    token += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return token;
+}
+
+function apiValidateToken(token) {
+  if (!token) return { valid: false, error: 'missing' };
+  const sheet = ensureTokensSheet();
+  const data = sheet.getDataRange().getValues();
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][TOK.TOKEN - 1]) === token) {
+      const expiresAt = new Date(data[i][TOK.EXPIRES_AT - 1]);
+      const used = data[i][TOK.USED - 1] === true || data[i][TOK.USED - 1] === 'TRUE';
+      if (used) return { valid: false, error: 'used', clientName: String(data[i][TOK.CLIENT_NAME - 1] || '') };
+      if (expiresAt < new Date()) return { valid: false, error: 'expired', clientName: String(data[i][TOK.CLIENT_NAME - 1] || '') };
+      return {
+        valid: true,
+        clientName: String(data[i][TOK.CLIENT_NAME - 1] || ''),
+        ndaDate: String(data[i][TOK.NDA_DATE - 1] || ''),
+        clientRowId: String(data[i][TOK.CLIENT_ROW_ID - 1] || ''),
+      };
+    }
+  }
+  return { valid: false, error: 'not_found' };
+}
+
+function apiGetConfirmedClients() {
+  const pipeData = SHEET(S_PIPE).getDataRange().getValues();
+  const clients = [];
+  for (let i = 1; i < pipeData.length; i++) {
+    const status = String(pipeData[i][PIPE.CLIENT_STATUS - 1] || '').trim();
+    const sendStatus = String(pipeData[i][PIPE.SEND_STATUS - 1] || '').trim();
+    if (status === 'CONFIRMED' || sendStatus === 'CONFIRMED') {
+      clients.push({
+        rowIndex: i + 2,
+        rowId: String(pipeData[i][PIPE.ROW_ID - 1] || ''),
+        name: String(pipeData[i][PIPE.NAME - 1] || ''),
+        company: String(pipeData[i][PIPE.COMPANY - 1] || ''),
+        email: String(pipeData[i][PIPE.EMAIL - 1] || ''),
+        market: String(pipeData[i][PIPE.MARKET - 1] || ''),
+      });
+    }
+  }
+  return { clients: clients };
+}
+
+function apiGenerateToken(body) {
+  const { clientRowId, clientName, ndaDate } = body;
+  if (!clientRowId || !clientName) return { error: 'Missing clientRowId or clientName' };
+
+  const sheet = ensureTokensSheet();
+  const token = generateTokenString();
+  const now = new Date();
+  const expires = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+
+  sheet.appendRow([token, clientRowId, clientName, ndaDate || '', now, expires, false]);
+
+  return {
+    ok: true,
+    token: token,
+    url: 'intake.phelwick.pro/' + token,
+    expiresAt: expires.toISOString(),
+  };
+}
+
+function apiUndoGenerateToken(body) {
+  const { token } = body;
+  if (!token) return { error: 'Missing token' };
+  const sheet = ensureTokensSheet();
+  const data = sheet.getDataRange().getValues();
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][TOK.TOKEN - 1]) === token && !data[i][TOK.USED - 1]) {
+      sheet.deleteRow(i + 1);
+      return { ok: true };
+    }
+  }
+  return { error: 'Token not found or already used' };
+}
+
+function apiSubmitIntake(body) {
+  const { token, formData } = body;
+  if (!token || !formData) return { error: 'Missing token or formData' };
+
+  const sheet = ensureTokensSheet();
+  const data = sheet.getDataRange().getValues();
+  let tokenRow = -1;
+  let clientRowId = '';
+  let clientName = '';
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][TOK.TOKEN - 1]) === token) {
+      tokenRow = i + 1;
+      clientRowId = String(data[i][TOK.CLIENT_ROW_ID - 1] || '');
+      clientName = String(data[i][TOK.CLIENT_NAME - 1] || '');
+      break;
+    }
+  }
+  if (tokenRow === -1) return { error: 'Token not found' };
+
+  sheet.getRange(tokenRow, TOK.USED).setValue(true);
+
+  const pipeSheet = SHEET(S_PIPE);
+  const pipeData = pipeSheet.getDataRange().getValues();
+  for (let i = 1; i < pipeData.length; i++) {
+    if (String(pipeData[i][PIPE.ROW_ID - 1] || '') === clientRowId) {
+      const rowIndex = i + 1;
+      const intakeSummary = JSON.stringify(formData, null, 2);
+      pipeSheet.getRange(rowIndex, PIPE.PORTFOLIO).setValue(formData.totalAssets || '');
+      pipeSheet.getRange(rowIndex, PIPE.NOTES).setValue('INTAKE SUBMITTED: ' + intakeSummary);
+      pipeSheet.getRange(rowIndex, PIPE.CLIENT_STATUS).setValue('INTAKE_RECEIVED');
+      break;
+    }
+  }
+
+  try {
+    const subject = 'Intake received â€” ' + clientName;
+    const body = [
+      'Client: ' + clientName,
+      'Submitted: ' + new Date().toISOString(),
+      '',
+      '--- PORTFOLIO OVERVIEW ---',
+      'Total units/assets: ' + (formData.totalAssets || 'N/A'),
+      'Buildings/locations: ' + (formData.totalBuildings || 'N/A'),
+      'Asset types: ' + (formData.assetTypes || 'N/A'),
+      'Markets: ' + (formData.markets || 'N/A'),
+      'Portfolio value: ' + (formData.portfolioValue || 'N/A'),
+      'Active tenants: ' + (formData.activeTenants || 'N/A'),
+      '',
+      '--- CURRENT DATA SOURCES ---',
+      'Spreadsheets: ' + (formData.spreadsheets || 'N/A'),
+      'Property management: ' + (formData.propertyManagement || 'N/A'),
+      'Accounting: ' + (formData.accounting || 'N/A'),
+      'Communication tracking: ' + (formData.communicationTracking || 'N/A'),
+      'Physical records: ' + (formData.physicalRecords || 'N/A'),
+      'External reports: ' + (formData.externalReports || 'N/A'),
+      'Other sources: ' + (formData.otherSources || 'N/A'),
+      '',
+      '--- PRIORITY FEATURES ---',
+      'Live occupancy: ' + (formData.priorityOccupancy || 'N/A'),
+      'Payment status: ' + (formData.priorityPayments || 'N/A'),
+      'Renewal alerts: ' + (formData.priorityRenewals || 'N/A'),
+      'Maintenance: ' + (formData.priorityMaintenance || 'N/A'),
+      'Revenue overview: ' + (formData.priorityRevenue || 'N/A'),
+      'Tenant directory: ' + (formData.priorityTenants || 'N/A'),
+      'Document storage: ' + (formData.priorityDocuments || 'N/A'),
+      'Other priorities: ' + (formData.priorityOther || 'N/A'),
+      '',
+      '--- ACCESS & TEAM ---',
+      'Team members: ' + (formData.teamMembers || 'N/A'),
+      'Total users: ' + (formData.totalUsers || 'N/A'),
+      '',
+      '--- DATA HANDOVER ---',
+      'Handover method: ' + (formData.handoverMethod || 'N/A'),
+      'Language: ' + (formData.dashboardLanguage || 'N/A'),
+      'Currency: ' + (formData.currency || 'N/A'),
+      '',
+      '--- TIMELINE ---',
+      'Deadline: ' + (formData.deadline || 'N/A'),
+      'Driving event: ' + (formData.drivingEvent || 'N/A'),
+      '',
+      '--- ADDITIONAL NOTES ---',
+      (formData.additionalNotes || 'None'),
+    ].join('\n');
+    GmailApp.sendEmail('director@phelwick.pro', subject, body);
+  } catch (e) {
+    console.log('Intake email failed: ' + e.message);
+  }
+
+  return { ok: true, message: 'Intake submitted successfully' };
 }
