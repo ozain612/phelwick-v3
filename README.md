@@ -16,6 +16,8 @@ No servers to maintain, and no secrets in the code.
 
 Google Apps Script · Google Sheets
 
-<!-- TODO: license -->
+## License
+
+Copyright (c) 2026 Phelwick & Co. All rights reserved. Not open source. See LICENSE.
 
 *Solo project by Omar Zain Hassan.*
